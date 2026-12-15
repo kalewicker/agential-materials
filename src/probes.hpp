@@ -32,6 +32,16 @@ struct Pcg32 {
 // It is unsuitable for comparing the compute costs of different models.
 struct Ledger {
     uint64_t limit, used = 0;
+    uint64_t max_work = UINT64_MAX, edges = 0, nodes = 0, ports = 0;
+    // Each edge MAC, port add, tanh and state update costs one unit.
+    uint64_t work() const { return edges + ports + 2*nodes; }
+    void charge(unsigned size, unsigned degree) {
+        if (uint64_t(size)*(degree+2)+2 > max_work-work())
+            throw std::runtime_error("work cap");
+        edges += size*degree;
+        nodes += size;
+        ports += 2;
+    }
     void tick() {
         if (used >= limit) throw std::runtime_error("incomplete fixture set: tick limit");
         ++used;
@@ -116,6 +126,8 @@ struct Path {
     unsigned ticks = 0;
     void step(double c=0, double u=0) {
         if (ticks >= 2048) throw std::runtime_error("path too long");
+        if (ledger.used >= ledger.limit) throw std::runtime_error("tick limit");
+        if constexpr (requires { model.charge(ledger); }) model.charge(ledger);
         ledger.tick();
         ++ticks;
         model.step(c,u);
@@ -133,9 +145,9 @@ inline double response(auto path, double c, double u=0) {
     return sum/16;
 }
 
-inline auto train(auto path, const History& h) {
+inline auto train(auto path, const History& h, int gap=32, int delay=128) {
     for (unsigned i=0; i<h.size(); ++i) {
-        if (i) path.idle(32);
+        if (i) path.idle(gap);
         const auto& trial = h[i];
         for (int t=0; t<28; ++t) {
             const bool c = t>=trial.cs_on && t<trial.cs_on+8;
@@ -143,7 +155,7 @@ inline auto train(auto path, const History& h) {
             path.step(c ? trial.cue : 0, u && trial.reward ? .8 : 0);
         }
     }
-    path.idle(64+128);
+    path.idle(64+delay);
     return path;
 }
 
