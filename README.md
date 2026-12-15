@@ -21,6 +21,16 @@ Each invocation of the Python runner requires a fresh output directory. It reads
 - The fixed setup charges 264 shared ticks plus six histories of 880 ticks with 24 probe ticks each. Each of three discrimination fixtures adds 280 shared ticks plus three histories of 880 ticks with 16 probe ticks each. The total is 14,592. This count measures simulated steps only.
 - The C++ tests exercise PCG32 vectors, balanced assignment across 256 seeds, isolated clones, hard limits, inversion accounting, recovery contrasts and direct ancestry with two follow-up intervals. The Python reference checks all six stimulus histories independently and verifies repeatability and rejection of incomplete sets.
 
-## Next milestone
+## Reproduce the P04 smoke test
 
-Finish M0 with replay from versioned disk checkpoints, operation-level cost accounting, independent audit of raw trial logs and manifest reconciliation. Extend M1 with the remaining P01–P06 controls, Boolean adapter and randomized schedule checks. Then profile the 32-network smoke protocol. The lineage scorer currently accepts synthetic observations. No evolutionary optimizer, population pilot or confirmation is included.
+```sh
+python3 smoke.py runs/reproduction --stop-after 11
+python3 smoke.py runs/reproduction --resume
+python3 tests/replay.py --audit runs/reproduction/trials.jsonl
+```
+
+Omit the stop option and the resume command for an uninterrupted run. A versioned checkpoint is atomically replaced after each complete network. It binds the configuration and executable and runner hashes to the ordered trace prefix and work ledger. The next network is generated from its own seed. There is no within-network restart. The replay test compares restarted and uninterrupted evidence byte for byte on the same build.
+
+The grid crosses four sizes, two indegrees and four gains. SHA-256 of `e04a/SEED/CELL` determines ordering and network seeds. PCG32 samples distinct incoming nodes per target and uniform signed weights scaled by gain over square root of indegree. Ports 0 and 1 receive the two inputs and the last node is read out. The pretest precedes six complete histories in the order paired, separated, backward, cue only, outcome only and sham. Each history records normal cue, weak cue and outcome probes. Each trace starts with the baseline and contains eight output samples. One unit per edge multiply-add, port addition, tanh and node update is a provisional accounting convention. Host orchestration and audit overhead are excluded.
+
+[Seed 101 smoke and audit](reports/e04a-smoke-001.md) identified a timing confound in the only network above the screening threshold. The next milestone is to validate matched timing controls and the cue-specific assay before a separately budgeted pilot. P01–P06 have engineering controls, including an eight-node Boolean adapter. The smoke measures P04 only. No evolutionary optimizer or scientific confirmation has been run.
