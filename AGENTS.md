@@ -1,0 +1,1 @@
+Keep this project independent of the parent workspace. At the end of each turn with project changes, test, commit, push to kalewicker/agential-materials and verify remote main and clean status. Keep generated builds and raw run directories local. Preserve failed scientific runs and distinguish engineering checks from experimental results.
