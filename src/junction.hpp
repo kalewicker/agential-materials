@@ -1,0 +1,161 @@
+#pragma once
+#include "probes.hpp"
+#include <algorithm>
+#include <vector>
+
+namespace am::junction {
+enum Task { base, transport, detour, delayed, ordered, maintain, repair };
+
+struct Genome {
+    unsigned mask = 0;
+    std::array<int,8> w{};
+    uint64_t code() const {
+        uint64_t id = mask;
+        for (int v : w) id = (id<<4) | uint64_t(v+7);
+        return id;
+    }
+};
+
+struct Episode {
+    Task task;
+    int sign, initial, length;
+    unsigned noise;
+    bool blocked;
+};
+
+// Counter-based exogenous tapes are invariant to selection and branch order.
+inline uint64_t mix(uint64_t x) {
+    x = (x ^ (x >> 30))*0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27))*0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
+}
+
+inline Episode scenario(unsigned seed, Task task, unsigned bank, unsigned i) {
+    uint64_t x = mix((uint64_t(seed)<<32) | (unsigned(task)<<16) | (bank<<8) | i);
+    constexpr int lengths[] = {1,2,6,7};
+    Task kind = task==base ? ((i&4) ? repair : maintain) : task;
+    return {kind,(i&1)?1:-1,(i&2)?1:-1,bank ? lengths[i/8] : 3+int(x%3),
+            unsigned(x>>32),kind==detour && (i&4)};
+}
+
+struct Local {
+    int cue, gate, obstruction, receipt, noise, token;
+};
+
+struct Controller {
+    // Q24 gives exact dyadic trace values for the 12-tick lifetime.
+    static constexpr int64_t one = 1<<24;
+    int64_t z = 0;
+    int choose(const Genome& g, bool slow, Local v) {
+        if (slow) z = (3*z + v.cue*one)/4;
+        const int64_t features[] = {v.cue*one, v.gate*one, v.obstruction*one,
+            v.receipt*v.gate*one, one, slow ? z : v.cue*one, v.noise*one, v.token*one};
+        int64_t sum = 0;
+        for (int j=0; j<8; ++j) sum += ((g.mask>>j)&1) * features[j] * g.w[j];
+        return sum>=0 ? 1 : -1;
+    }
+};
+
+inline bool episode(const Genome& g, bool slow, Episode e) {
+    Controller policy;
+    int gate = e.initial;
+    bool ok = true;
+    const bool memory = e.task==delayed || e.task==ordered;
+    for (int t=0; t<12; ++t) {
+        if (e.task==repair && t==8) gate = -e.sign;
+        const bool token = (e.task>=transport && e.task<=ordered && t==8)
+                           || (e.task==ordered && t==10);
+        int cue = memory && t>=e.length ? 0 : e.sign;
+        Local v{cue,gate,e.blocked ? e.sign : 0,e.task==ordered && t==9,
+                (e.noise>>t)&1 ? 1 : -1,token};
+        gate = policy.choose(g,slow,v);
+        if (token) {
+            const int sink = t==10 || e.blocked ? -e.sign : e.sign;
+            ok &= gate==sink;
+        }
+        if ((e.task==maintain && (t==5 || t==8)) || (e.task==repair && t==8))
+            ok &= gate==e.sign;
+    }
+    return ok;
+}
+
+inline unsigned test(const Genome& g, bool slow, unsigned seed, Task task, unsigned bank) {
+    unsigned score = 0;
+    for (unsigned i=0; i<(bank ? 32u : 8u); ++i)
+        score += episode(g,slow,scenario(seed,task,bank,i));
+    return score;
+}
+
+constexpr unsigned population = 64;
+constexpr unsigned budget = 4423680;
+constexpr unsigned price(bool slow) { return slow ? 1920 : 1728; }
+constexpr unsigned generations(bool slow) { return budget/(population*price(slow)); }
+static_assert(generations(false)*population*price(false)==budget);
+static_assert(generations(true)*population*price(true)==budget);
+
+inline Genome fresh(Pcg32& rng) {
+    Genome g;
+    g.mask = rng.below(256);
+    for (int& v : g.w) v = int(rng.below(15))-7;
+    return g;
+}
+inline void mutate(Genome& g, Pcg32& rng) {
+    if (rng.below(8)==0) g.mask ^= 1u<<rng.below(8);
+    if (rng.below(4)<3) {
+        auto& v = g.w[rng.below(8)];
+        int step = rng.below(2) ? 1 : -1;
+        if (std::abs(v+step)>7) step = -step;
+        v += step;
+    }
+}
+
+using Pop = std::array<Genome,population>;
+struct Generation {
+    Pop genomes{};
+    std::array<unsigned,population> parent{}, fitness{};
+    bool better(unsigned a, unsigned b) const {
+        return fitness[a]==fitness[b] ? a<b : fitness[a]>fitness[b];
+    }
+    unsigned winner(unsigned omit=population) const {
+        unsigned best = omit==0 ? 1 : 0;
+        for (unsigned i=0; i<population; ++i)
+            if (i!=omit && better(i,best)) best=i;
+        return best;
+    }
+};
+
+inline auto evolve(const Pop& start, unsigned seed, bool slow, Task task,
+                   unsigned stream, bool frozen) {
+    Pcg32 rng(mix((uint64_t(seed)<<32) | (unsigned(slow)<<16) | stream));
+    std::vector<Generation> archive(generations(slow));
+    unsigned work = 0;
+    for (unsigned t=0; t<archive.size(); ++t) {
+        auto& gen = archive[t];
+        if (!t) gen.genomes = start;
+        else {
+            auto& prev = archive[t-1];
+            gen.parent[0] = prev.winner();
+            gen.parent[1] = prev.winner(gen.parent[0]);
+            for (unsigned i=0; i<population; ++i) {
+                if (i>=2) {
+                    auto best = rng.below(population);
+                    for (int j=0; j<2; ++j) {
+                        auto challenger = rng.below(population);
+                        if (prev.better(challenger,best)) best=challenger;
+                    }
+                    gen.parent[i] = best;
+                }
+                gen.genomes[i] = prev.genomes[gen.parent[i]];
+                if (i>=2 && !frozen) mutate(gen.genomes[i],rng);
+            }
+        }
+        for (unsigned i=0; i<population; ++i) {
+            if (price(slow)>budget-work) throw std::runtime_error("budget exhausted");
+            work += price(slow);
+            gen.fitness[i] = test(gen.genomes[i],slow,seed,task,0);
+        }
+    }
+    if (work!=budget) throw std::runtime_error("incomplete round");
+    return archive;
+}
+}

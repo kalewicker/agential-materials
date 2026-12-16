@@ -24,3 +24,11 @@ if(BUILD_TESTING)
   add_test(NAME matched COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/paired.py $<TARGET_FILE:am_screen> $<TARGET_FILE:am_matched_controls>)
 endif()
+add_executable(am_e2b src/e2b.cpp)
+if(BUILD_TESTING)
+  add_executable(am_junction_tests tests/junction.cpp)
+  target_include_directories(am_junction_tests PRIVATE src)
+  add_test(NAME junction COMMAND am_junction_tests)
+  add_test(NAME e2b COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2b.py $<TARGET_FILE:am_e2b>)
+endif()
