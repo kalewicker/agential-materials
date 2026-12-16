@@ -4,18 +4,6 @@
 
 using namespace am::junction;
 
-Genome unpack(uint64_t code) {
-    Genome g;
-    if (code>>40) throw std::invalid_argument("genome overflow");
-    g.mask = unsigned(code>>32);
-    for (int j=7; j>=0; --j) {
-        g.w[j] = int(code & 15)-7;
-        if (g.w[j]>7) throw std::invalid_argument("invalid weight");
-        code >>= 4;
-    }
-    return g;
-}
-
 // Each invocation evaluates one frozen slot. The parent process checks the panel.
 int main() try {
     unsigned seed, arm;

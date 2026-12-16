@@ -37,3 +37,8 @@ if(BUILD_TESTING)
   add_test(NAME transfer COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/transfer.py $<TARGET_FILE:am_transfer>)
 endif()
+add_executable(am_timing src/timing.cpp)
+if(BUILD_TESTING)
+  add_test(NAME timing COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/timing.py $<TARGET_FILE:am_timing>)
+endif()

@@ -17,6 +17,18 @@ struct Genome {
     }
 };
 
+inline Genome unpack(uint64_t code) {
+    Genome g;
+    if (code>>40) throw std::invalid_argument("genome overflow");
+    g.mask = unsigned(code>>32);
+    for (int j=7; j>=0; --j) {
+        g.w[j] = int(code & 15)-7;
+        if (g.w[j]>7) throw std::invalid_argument("invalid weight");
+        code >>= 4;
+    }
+    return g;
+}
+
 struct Episode {
     Task task;
     int sign, initial, length;
@@ -45,9 +57,11 @@ struct Local {
     int cue, gate, obstruction, receipt, noise, token;
 };
 
-struct Controller {
-    // Q24 gives exact dyadic trace values for the 12-tick lifetime.
-    static constexpr int64_t one = 1<<24;
+// Two fractional bits per tick make the dyadic trace exact.
+template<unsigned Bits>
+struct FixedController {
+    static_assert(Bits <= 48);
+    static constexpr int64_t one = int64_t{1} << Bits;
     int64_t z = 0;
     int choose(const Genome& g, bool slow, Local v, bool clamp=false) {
         if (slow) z = clamp ? 0 : (3*z + v.cue*one)/4;
@@ -58,6 +72,8 @@ struct Controller {
         return sum>=0 ? 1 : -1;
     }
 };
+
+using Controller = FixedController<24>;
 
 inline bool episode(const Genome& g, bool slow, Episode e,
                     Intervention edit=Intervention::intact) {
