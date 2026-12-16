@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics and two bounded E2B evolutionary pilots.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics two bounded E2B evolutionary pilots and an exhaustive frozen-policy diagnostic.
 
 ## Run the fixtures
 
@@ -82,4 +82,22 @@ cmp reports/e2b-002-branches.csv runs/e2b-002-reproduction/branches.csv
 cmp reports/e2b-002-lineages.csv runs/e2b-002-reproduction/lineages.csv
 ```
 
-The additional controls file uses the probe key (seed, arm, stream, generation), followed by four counts for keep-left, keep-right, flip-left and flip-right, indexed by the original cue. The next three scores remove the cue, pulse and trace respectively. Search entry rows also record simple delayed routing. The next proposed step is a frozen-winner transfer diagnostic.
+The additional controls file uses the probe key (seed, arm, stream, generation), followed by four counts for keep-left, keep-right, flip-left and flip-right, indexed by the original cue. The next three scores remove the cue, pulse and trace respectively. Search entry rows also record simple delayed routing. The frozen-winner diagnostic follows below.
+
+## E2B-003 · frozen generalization
+
+[Protocol](docs/e2b-003.md) · [Report and timing mechanisms](reports/e2b-003.md) · [48 winners](reports/e2b-003-slots.csv) · [Six blocks](reports/e2b-003-blocks.csv)
+
+The ten training-perfect controllers all remained perfect on new backgrounds at familiar durations. With unseen durations their mean accuracy fell to 66.875%. The assay reuses the published E2B-002 winners without training or selection. It covers every binary background prefix through the last scored tick.
+
+From the project root after building, choose a fresh directory.
+
+```sh
+python3 e2b_generalization.py runs/generalization-reproduction
+cmp reports/e2b-003-slots.csv runs/generalization-reproduction/slots.csv
+cmp reports/e2b-003-blocks.csv runs/generalization-reproduction/blocks.csv
+```
+
+The local report contains the generated tables. The published report adds interpretation. CSV accuracies and differences use fractions. F means a training marginal, U an unseen duration, N a new background and S the silenced input. The first letter indicates duration. The replacement columns are accuracies after changing only one training factor. Flip rates count individual outcome changes. Per-slot invariance columns are binary flags over the full binary grid. Block columns average eight assigned winners per seed.
+
+Each local slot file follows the order in the published E2B-002 lineage table. Its first line contains the training and two original test counts. Each remaining probe line lists duration, condition index and a bit string ordered by increasing binary tape ID with silence appended. Condition bits represent positive cue, initial right-facing gate and, for X only, a switch pulse. The last line gives the episode count and modeled work. The next proposed check separates cue length from the time remaining before the switch.
