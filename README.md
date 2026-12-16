@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The first implementation covers part of M0 and M1. It tests the evaluator on engineered examples.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics and a bounded E2B evolutionary pilot.
 
 ## Run the fixtures
 
@@ -48,4 +48,19 @@ python3 tests/paired.py --audit runs/matched runs/reproduction/trials.jsonl
 
 The audit requires the exact archived smoke digest. Platform-dependent floating-point differences may prevent exact reproduction. The runner saves the raw probe traces, summary scores, work totals, versioned checkpoint and report locally. In each matched row the seven timing histories extend the original six with early cue only. Probe order is CS, weak CS, US and blank. Pretests and assignment blocks replace weak CS with the opposite cue. Each assignment block stores A-predictive, B-predictive and balanced histories with their outcome-removed counterparts.
 
-The next priority in §7.5 is a small H3 feasibility check with engineered reactive and slow-state materials. Establish task headroom, retained acquisition scoring and equal-work branches before a full comparison. Larger prevalence studies require a separate design and budget.
+The separate E4 prevalence study remains deferred.
+
+## E2B · first paired evolutionary pilot
+
+[Protocol](docs/e2b-001.md) · [Decision and diagnosis](reports/e2b-001.md) · [Branch scores](reports/e2b-001-branches.csv)
+
+The engineered junction pilot compared reactive feedback with an additional paid slow state at equal modeled work. All 96 forks completed. The feasibility rule stopped advancement because too few early founders jointly failed delayed routing. The result leaves H3 unresolved. The junction is a reduced local test of routing and feedback. No tissue growth simulation is included.
+
+For exact engineering reproduction of the fixed seed blocks, use the Release build above and a fresh output directory. The two commands generate local population records and independently score them. Reproduction provides no additional independent evidence.
+
+```sh
+mkdir -p runs
+./build/am_e2b runs/e2b-reproduction pilot
+python3 e2b_audit.py runs/e2b-reproduction
+cmp reports/e2b-001-branches.csv runs/e2b-reproduction/branches.csv
+```
