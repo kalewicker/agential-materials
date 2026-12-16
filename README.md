@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics and a bounded E2B evolutionary pilot.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics and two bounded E2B evolutionary pilots.
 
 ## Run the fixtures
 
@@ -64,3 +64,22 @@ mkdir -p runs
 python3 e2b_audit.py runs/e2b-reproduction
 cmp reports/e2b-001-branches.csv runs/e2b-reproduction/branches.csv
 ```
+
+## E2B-002 · delayed context
+
+[Protocol](docs/e2b-002.md) · [Audited result](reports/e2b-002.md) · [Branches](reports/e2b-002-branches.csv) · [Winning lineages](reports/e2b-002-lineages.csv)
+
+The second pilot passed its feasibility checks. The later pulse made cue memory alone insufficient. Only two search branches acquired and retained the contextual rule. Both came from the same seed block and used gate feedback. Evidence for a slow-state search advantage remains inconclusive.
+
+To reproduce the fixed pilot with the Release build, use a new output directory. Replaying these blocks adds no independent evidence.
+
+```sh
+mkdir -p runs
+./build/am_e2b runs/e2b-002-reproduction pilot-002
+python3 e2b_audit.py runs/e2b-002-reproduction --002
+python3 e2b_lineages.py runs/e2b-002-reproduction
+cmp reports/e2b-002-branches.csv runs/e2b-002-reproduction/branches.csv
+cmp reports/e2b-002-lineages.csv runs/e2b-002-reproduction/lineages.csv
+```
+
+The additional controls file uses the probe key (seed, arm, stream, generation), followed by four counts for keep-left, keep-right, flip-left and flip-right, indexed by the original cue. The next three scores remove the cue, pulse and trace respectively. Search entry rows also record simple delayed routing. The next proposed step is a frozen-winner transfer diagnostic.
