@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, two bounded E2B evolutionary pilots and two exhaustive frozen-policy diagnostics.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, three bounded E2B evolutionary pilots and two exhaustive frozen-policy diagnostics.
 
 ## Run the fixtures
 
@@ -116,3 +116,18 @@ done
 ```
 
 The local directory includes a hash manifest and 48 raw files. Each line gives length, wait, physical condition index and prefix count followed by five counts each for intact, inverted gate and cleared trace. The counts follow the timing grid CSV column order.
+
+## E2B-005 · fixed versus crossed training schedules
+
+[Protocol](docs/e2b-005.md) · [Report](reports/e2b-005.md) · [Paired summaries](reports/e2b-005-groups.csv) · [Endpoints](reports/e2b-005-slots.csv) · [Grids](reports/e2b-005-cells.csv)
+
+Both schedules produced 3 robust winners in 48 assigned slots. All 12 block differences were zero. The pilot stopped for diagnosis. For an engineering reproduction after building and testing, use a fresh directory.
+
+```sh
+python3 e2b_schedules.py runs/schedule-reproduction
+for name in groups slots cells; do
+  cmp reports/e2b-005-$name.csv runs/schedule-reproduction/$name.csv || exit 1
+done
+```
+
+The raw birth columns are seed, arm (0 B or 1 C), branch, generation, population index, parent index, packed genotype and training hits. Branch 0 is R0. Branches 10/11 cover X and 12/13 cover O, fixed then crossed. Grid columns encode length L and wait W. Summary rates are fractions and pass columns are counts.
