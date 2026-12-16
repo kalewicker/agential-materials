@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics two bounded E2B evolutionary pilots and an exhaustive frozen-policy diagnostic.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, two bounded E2B evolutionary pilots and an exhaustive frozen-policy diagnostic.
 
 ## Run the fixtures
 
