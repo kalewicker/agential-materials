@@ -33,4 +33,19 @@ Omit the stop option and the resume command for an uninterrupted run. A versione
 
 The grid crosses four sizes, two indegrees and four gains. SHA-256 of `e04a/SEED/CELL` determines ordering and network seeds. PCG32 samples distinct incoming nodes per target and uniform signed weights scaled by gain over square root of indegree. Ports 0 and 1 receive the two inputs and the last node is read out. The pretest precedes six complete histories in the order paired, separated, backward, cue only, outcome only and sham. Each history records normal cue, weak cue and outcome probes. Each trace starts with the baseline and contains eight output samples. One unit per edge multiply-add, port addition, tanh and node update is a provisional accounting convention. Host orchestration and audit overhead are excluded.
 
-[Seed 101 smoke and audit](reports/e04a-smoke-001.md) identified a timing confound in the only network above the screening threshold. The next milestone is to validate matched timing controls and the cue-specific assay before a separately budgeted pilot. P01–P06 have engineering controls, including an eight-node Boolean adapter. The smoke measures P04 only. No evolutionary optimizer or scientific confirmation has been run.
+[Seed 101 smoke and audit](reports/e04a-smoke-001.md) identified a timing confound in the only network above the screening threshold. P01–P06 have engineering controls, including an eight-node Boolean adapter. The smoke measures P04 only. No evolutionary optimizer or scientific confirmation has been run.
+
+## Matched timing and cue assignment
+
+[Diagnostic 002](docs/p04-matched-002.md) replays the same networks with early and late cue-only controls, blank clones and two counterbalanced blocks. [The audit](reports/e04a-matched-002.md) found that cue timing explained the only original hit. No network passed either revised diagnostic.
+
+After reproducing the original smoke above, run the following from this directory.
+
+```sh
+python3 smoke.py runs/matched --config configs/matched.json
+python3 tests/paired.py --audit runs/matched runs/reproduction/trials.jsonl
+```
+
+The audit requires the exact archived smoke digest. Platform-dependent floating-point differences may prevent exact reproduction. The runner saves the raw probe traces, summary scores, work totals, versioned checkpoint and report locally. In each matched row the seven timing histories extend the original six with early cue only. Probe order is CS, weak CS, US and blank. Pretests and assignment blocks replace weak CS with the opposite cue. Each assignment block stores A-predictive, B-predictive and balanced histories with their outcome-removed counterparts.
+
+The next priority in §7.5 is a small H3 feasibility check with engineered reactive and slow-state materials. Establish task headroom, retained acquisition scoring and equal-work branches before a full comparison. Larger prevalence studies require a separate design and budget.
