@@ -5,7 +5,7 @@
 
 namespace am::junction {
 enum Task { base, transport, detour, delayed, ordered, maintain, repair, contextual };
-enum class Intervention { intact, no_cue, no_pulse, no_trace };
+enum class Intervention { intact, no_cue, no_pulse, no_trace, no_noise };
 
 struct Genome {
     unsigned mask = 0;
@@ -73,8 +73,9 @@ inline bool episode(const Genome& g, bool slow, Episode e,
         if (edit==Intervention::no_cue) cue=0;
         const bool pulse = (e.task==ordered && t==9) ||
                            (e.reverse && t==7 && edit!=Intervention::no_pulse);
+        const int noise = (e.noise>>t)&1 ? 1 : -1;
         Local v{cue,gate,e.blocked ? e.sign : 0,pulse,
-                (e.noise>>t)&1 ? 1 : -1,token};
+                edit==Intervention::no_noise ? 0 : noise,token};
         gate = policy.choose(g,slow,v,edit==Intervention::no_trace);
         if (token) {
             const int sink = t==10 || e.blocked || e.reverse ? -e.sign : e.sign;

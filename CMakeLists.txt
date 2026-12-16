@@ -32,3 +32,8 @@ if(BUILD_TESTING)
   add_test(NAME e2b COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/e2b.py $<TARGET_FILE:am_e2b>)
 endif()
+add_executable(am_transfer src/transfer.cpp)
+if(BUILD_TESTING)
+  add_test(NAME transfer COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/transfer.py $<TARGET_FILE:am_transfer>)
+endif()
