@@ -60,22 +60,62 @@ def reference(row):
         return [v+rate*(math.tanh(accumulate(b+port,edges,x))-v)
                 for v,(b,rate,edges),port in zip(x,nodes,[c,u]+[0.]*(n-2))]
     def probe(x,observed,c,u):
+        if len(observed)!=9 or not all(math.isfinite(y) for y in observed):
+            raise ValueError('invalid probe')
         for y in observed:
             if abs(x[-1]-y)>=1e-12:
                 raise ValueError(f"reference mismatch at cell {cell}")
             x = step(x,c,u)
+    extended = 'blocks' in row
+    def verify(x, group, second):
+        if len(group) != (4 if extended else 3):
+            raise ValueError('invalid clone count')
+        for trace,(c,u) in zip(group,[(.8,0),(second,0),(0,.8),(0,0)]):
+            probe(x,trace,c,u)
+
     for t in range(264):
         if t==192:
-            probe(initial,row['pre'],.8,0)
+            if extended:
+                verify(initial,row['pre'],-.8)
+            else:
+                probe(initial,row['pre'],.8,0)
         initial = step(initial)
-    for i,(cs,us) in enumerate([(16,20),(0,20),(20,16),(16,99),(99,20),(99,99)]):
+    cases = [(16,20),(0,20),(20,16),(16,99),(99,20),(99,99)]
+    if extended:
+        cases.append((0,99))
+    if len(row['traces'])!=len(cases):
+        raise ValueError('invalid history count')
+    for i,(cs,us) in enumerate(cases):
         x = initial
         for t in range(880):
             k = t%60 if t<688 else -1
             x = step(x,.8*(cs<=k<cs+8),.8*(us<=k<us+8))
-        for trace,(c,u) in zip(row['traces'][i],[(.8,0),(.4,0),(0,.8)]):
-            probe(x,trace,c,u)
-    return [list(j for j,_ in e) for _,_,e in nodes]
+        verify(x,row['traces'][i],.4)
+    if extended:
+        order = list(range(12))
+        rng = pcg(row['seed'] ^ 0x50404)
+        for size in range(12,1,-1):
+            v = next(rng)
+            while v < 2**32 % size:
+                v = next(rng)
+            j = v%size
+            order[size-1],order[j] = order[j],order[size-1]
+        for block in range(2):
+            for arm in range(3):
+                for control in range(2):
+                    x = initial
+                    for t in range(688):
+                        slot,offset = divmod(t,60)
+                        index = order.index(slot)
+                        outcome = (index<6) != bool(block)
+                        positive = (outcome,not outcome,(index%6<3)!=bool(block))[arm]
+                        c = (.8 if positive else -.8) if 16<=offset<24 else 0
+                        u = .8 if not control and outcome and 20<=offset<28 else 0
+                        x = step(x,c,u)
+                    for _ in range(192):
+                        x = step(x)
+                    verify(x,row['blocks'][block][arm][control],-.8)
+    return [list(j for j,w in e if w!=0) for _,_,e in nodes]
 
 
 def reachable(graph, port):
@@ -112,34 +152,35 @@ if __name__ == '__main__' and sys.argv[1]=='--audit':
     audit_smoke(Path(sys.argv[2]))
     sys.exit(0)
 
-binary = Path(sys.argv[1])
-with TemporaryDirectory() as tmp:
-    directory = Path(tmp)
-    cfg = directory/'cfg.json'
-    config = dict(protocol='e04a-p04-smoke-001',seed=42,cells=32,max_work=15000000)
-    cfg.write_text(json.dumps(config))
-    base = [sys.executable,root/'smoke.py','--config',cfg,'--binary',binary]
-    full = directory/'full'
-    partial = directory/'partial'
-    invoke([*base,full])
-    invoke([*base,partial,'--stop-after','11'])
-    assert not (partial/'report.md').exists()
-    checkpoint = partial/'checkpoint.json'
-    original = checkpoint.read_bytes()
-    corrupted = json.loads(original)
-    corrupted['state']['rows'][0]['seed'] += 1
-    checkpoint.write_text(json.dumps(corrupted))
-    invoke([*base,partial,'--resume'],False)
-    checkpoint.write_bytes(original)
-    invoke([*base,partial,'--resume'])
-    for name in ('checkpoint.json','report.md','trials.jsonl','manifest.json'):
-        assert (full/name).read_bytes()==(partial/name).read_bytes()
-    rows = [json.loads(line) for line in (full/'trials.jsonl').read_text().splitlines()]
-    assert sorted(x['cell'] for x in rows)==list(range(32))
-    assert sum(x['work'] for x in rows)==5696*32*77
-    reference(next(x for x in rows if x['cell']==0))
-    invoke([binary,'0','0',str(5696*18-1)],False)
-    invoke([binary,'32','0','10000000'],False)
-    cfg.write_text(json.dumps(dict(config,max_work=5696*32*77-1)))
-    invoke([*base,directory/'short'],False)
-    assert not (directory/'short/report.md').exists()
+if __name__ == '__main__':
+    binary = Path(sys.argv[1])
+    with TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        cfg = directory/'cfg.json'
+        config = dict(protocol='e04a-p04-smoke-001',seed=42,cells=32,max_work=15000000)
+        cfg.write_text(json.dumps(config))
+        base = [sys.executable,root/'smoke.py','--config',cfg,'--binary',binary]
+        full = directory/'full'
+        partial = directory/'partial'
+        invoke([*base,full])
+        invoke([*base,partial,'--stop-after','11'])
+        assert not (partial/'report.md').exists()
+        checkpoint = partial/'checkpoint.json'
+        original = checkpoint.read_bytes()
+        corrupted = json.loads(original)
+        corrupted['state']['rows'][0]['seed'] += 1
+        checkpoint.write_text(json.dumps(corrupted))
+        invoke([*base,partial,'--resume'],False)
+        checkpoint.write_bytes(original)
+        invoke([*base,partial,'--resume'])
+        for name in ('checkpoint.json','report.md','trials.jsonl','manifest.json'):
+            assert (full/name).read_bytes()==(partial/name).read_bytes()
+        rows = [json.loads(line) for line in (full/'trials.jsonl').read_text().splitlines()]
+        assert sorted(x['cell'] for x in rows)==list(range(32))
+        assert sum(x['work'] for x in rows)==5696*32*77
+        reference(next(x for x in rows if x['cell']==0))
+        invoke([binary,'0','0',str(5696*18-1)],False)
+        invoke([binary,'32','0','10000000'],False)
+        cfg.write_text(json.dumps(dict(config,max_work=5696*32*77-1)))
+        invoke([*base,directory/'short'],False)
+        assert not (directory/'short/report.md').exists()

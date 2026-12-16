@@ -19,4 +19,8 @@ if(BUILD_TESTING)
   add_test(NAME controls COMMAND am_controls)
   add_test(NAME replay COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/replay.py $<TARGET_FILE:am_screen>)
+  add_executable(am_matched_controls tests/matched.cpp)
+  target_include_directories(am_matched_controls PRIVATE src)
+  add_test(NAME matched COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/paired.py $<TARGET_FILE:am_screen> $<TARGET_FILE:am_matched_controls>)
 endif()
