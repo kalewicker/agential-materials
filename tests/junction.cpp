@@ -10,7 +10,26 @@ int main() {
     for (bool c : {false,true}) {
         check(price(c)*population*generations(c)==budget);
         for (unsigned seed=1; seed<=16; ++seed) {
-            for (unsigned bank : {1,2}) {
+            am::Pcg32 rng(seed);
+            for (unsigned bank : {0,1,2}) {
+                unsigned total = bank ? 32 : 8;
+                check(test(solver,c,seed,contextual,bank)==total);
+                check(test({},c,seed,contextual,bank)==total/2);
+                check(test(trace,c,seed,contextual,bank)==total/2);
+                for (unsigned i=0; i<total; ++i) {
+                    auto v = scenario(seed,contextual,bank,i);
+                    auto alt = scenario(seed,contextual,bank,i^5);
+                    check(v.length<=7 && v.length==alt.length && v.noise==alt.noise);
+                    check(v.initial==alt.initial && v.reverse!=alt.reverse && v.sign==-alt.sign);
+                }
+                for (int j=0; j<16; ++j) {
+                    auto g = fresh(rng);
+                    for (auto edit : {Intervention::no_cue,Intervention::no_pulse})
+                        check(test(g,c,seed,contextual,bank,edit)==total/2);
+                    if (!c) check(test(g,c,seed,contextual,bank,Intervention::no_trace)
+                                  ==test(g,c,seed,contextual,bank));
+                }
+                if (!bank) continue;
                 for (Task task : {maintain,repair,transport,detour,delayed,ordered}) {
                     check(test(solver,c,seed,task,bank)==32);
                     check(test({},c,seed,task,bank)<26);

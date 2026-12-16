@@ -4,7 +4,8 @@
 #include <vector>
 
 namespace am::junction {
-enum Task { base, transport, detour, delayed, ordered, maintain, repair };
+enum Task { base, transport, detour, delayed, ordered, maintain, repair, contextual };
+enum class Intervention { intact, no_cue, no_pulse, no_trace };
 
 struct Genome {
     unsigned mask = 0;
@@ -20,7 +21,7 @@ struct Episode {
     Task task;
     int sign, initial, length;
     unsigned noise;
-    bool blocked;
+    bool blocked, reverse;
 };
 
 // Counter-based exogenous tapes are invariant to selection and branch order.
@@ -31,11 +32,13 @@ inline uint64_t mix(uint64_t x) {
 }
 
 inline Episode scenario(unsigned seed, Task task, unsigned bank, unsigned i) {
-    uint64_t x = mix((uint64_t(seed)<<32) | (unsigned(task)<<16) | (bank<<8) | i);
+    // Pair nuisance and timing across all cue x context counterfactuals.
+    const unsigned tape = task==contextual ? (i & ~5u) : i;
+    uint64_t x = mix((uint64_t(seed)<<32) | (unsigned(task)<<16) | (bank<<8) | tape);
     constexpr int lengths[] = {1,2,6,7};
     Task kind = task==base ? ((i&4) ? repair : maintain) : task;
     return {kind,(i&1)?1:-1,(i&2)?1:-1,bank ? lengths[i/8] : 3+int(x%3),
-            unsigned(x>>32),kind==detour && (i&4)};
+            unsigned(x>>32),kind==detour && (i&4),kind==contextual && (i&4)};
 }
 
 struct Local {
@@ -46,8 +49,8 @@ struct Controller {
     // Q24 gives exact dyadic trace values for the 12-tick lifetime.
     static constexpr int64_t one = 1<<24;
     int64_t z = 0;
-    int choose(const Genome& g, bool slow, Local v) {
-        if (slow) z = (3*z + v.cue*one)/4;
+    int choose(const Genome& g, bool slow, Local v, bool clamp=false) {
+        if (slow) z = clamp ? 0 : (3*z + v.cue*one)/4;
         const int64_t features[] = {v.cue*one, v.gate*one, v.obstruction*one,
             v.receipt*v.gate*one, one, slow ? z : v.cue*one, v.noise*one, v.token*one};
         int64_t sum = 0;
@@ -56,21 +59,25 @@ struct Controller {
     }
 };
 
-inline bool episode(const Genome& g, bool slow, Episode e) {
+inline bool episode(const Genome& g, bool slow, Episode e,
+                    Intervention edit=Intervention::intact) {
     Controller policy;
     int gate = e.initial;
     bool ok = true;
-    const bool memory = e.task==delayed || e.task==ordered;
+    const bool memory = e.task==delayed || e.task==ordered || e.task==contextual;
     for (int t=0; t<12; ++t) {
         if (e.task==repair && t==8) gate = -e.sign;
-        const bool token = (e.task>=transport && e.task<=ordered && t==8)
+        const bool token = ((memory || e.task==transport || e.task==detour) && t==8)
                            || (e.task==ordered && t==10);
         int cue = memory && t>=e.length ? 0 : e.sign;
-        Local v{cue,gate,e.blocked ? e.sign : 0,e.task==ordered && t==9,
+        if (edit==Intervention::no_cue) cue=0;
+        const bool pulse = (e.task==ordered && t==9) ||
+                           (e.reverse && t==7 && edit!=Intervention::no_pulse);
+        Local v{cue,gate,e.blocked ? e.sign : 0,pulse,
                 (e.noise>>t)&1 ? 1 : -1,token};
-        gate = policy.choose(g,slow,v);
+        gate = policy.choose(g,slow,v,edit==Intervention::no_trace);
         if (token) {
-            const int sink = t==10 || e.blocked ? -e.sign : e.sign;
+            const int sink = t==10 || e.blocked || e.reverse ? -e.sign : e.sign;
             ok &= gate==sink;
         }
         if ((e.task==maintain && (t==5 || t==8)) || (e.task==repair && t==8))
@@ -79,10 +86,15 @@ inline bool episode(const Genome& g, bool slow, Episode e) {
     return ok;
 }
 
-inline unsigned test(const Genome& g, bool slow, unsigned seed, Task task, unsigned bank) {
+inline unsigned test(const Genome& g, bool slow, unsigned seed, Task task, unsigned bank,
+                     Intervention edit=Intervention::intact, std::array<unsigned,4>* bins=nullptr) {
     unsigned score = 0;
-    for (unsigned i=0; i<(bank ? 32u : 8u); ++i)
-        score += episode(g,slow,scenario(seed,task,bank,i));
+    for (unsigned i=0; i<(bank ? 32u : 8u); ++i) {
+        const auto e = scenario(seed,task,bank,i);
+        const bool ok = episode(g,slow,e,edit);
+        if (bins) (*bins)[2*e.reverse+(e.sign>0)] += ok;
+        score += ok;
+    }
     return score;
 }
 

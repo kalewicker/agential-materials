@@ -24,3 +24,26 @@ with tempfile.TemporaryDirectory() as d:
         pass
     else:
         raise RuntimeError('corruption accepted')
+
+with tempfile.TemporaryDirectory() as d:
+    a,b = (Path(d)/s for s in ('a','b'))
+    for dst in (a,b):
+        subprocess.run([sys.argv[1],dst,'test-002'],check=True)
+    for name in ['births.txt','probes.txt','controls.txt']:
+        assert (a/name).read_bytes()==(b/name).read_bytes()
+    rows,n = audit(a,[98],revised=True)
+    assert n==11*64*76 and len(rows)==16
+    assert {r['task'] for r in rows}=={'X','O'}
+    assert all(r['entry']==r['final'] for r in rows if r['mode']=='frozen')
+    p = a/'controls.txt'
+    lines = p.read_text().splitlines()
+    fields = lines[0].split()
+    fields[8] = '31'
+    lines[0] = ' '.join(fields)
+    p.write_text('\n'.join(lines)+'\n')
+    try:
+        audit(a,[98],revised=True)
+    except ValueError as error:
+        assert str(error)=='control mismatch'
+    else:
+        raise RuntimeError('bad controls accepted')
