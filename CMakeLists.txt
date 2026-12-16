@@ -42,3 +42,8 @@ if(BUILD_TESTING)
   add_test(NAME timing COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/timing.py $<TARGET_FILE:am_timing>)
 endif()
+add_executable(am_schedules src/schedules.cpp)
+if(BUILD_TESTING)
+  add_test(NAME schedules COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/schedules.py $<TARGET_FILE:am_schedules> $<TARGET_FILE:am_timing>)
+endif()

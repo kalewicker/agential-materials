@@ -153,8 +153,9 @@ struct Generation {
     }
 };
 
-inline auto evolve(const Pop& start, unsigned seed, bool slow, Task task,
-                   unsigned stream, bool frozen) {
+template<class Score>
+inline auto search(const Pop& start, unsigned seed, bool slow, unsigned stream,
+                   bool frozen, unsigned charge, unsigned limit, Score score) {
     Pcg32 rng(mix((uint64_t(seed)<<32) | (unsigned(slow)<<16) | stream));
     std::vector<Generation> archive(generations(slow));
     unsigned work = 0;
@@ -179,12 +180,18 @@ inline auto evolve(const Pop& start, unsigned seed, bool slow, Task task,
             }
         }
         for (unsigned i=0; i<population; ++i) {
-            if (price(slow)>budget-work) throw std::runtime_error("budget exhausted");
-            work += price(slow);
-            gen.fitness[i] = test(gen.genomes[i],slow,seed,task,0);
+            if (charge>limit-work) throw std::runtime_error("budget exhausted");
+            work += charge;
+            gen.fitness[i] = score(gen.genomes[i]);
         }
     }
-    if (work!=budget) throw std::runtime_error("incomplete round");
+    if (work!=limit) throw std::runtime_error("incomplete round");
     return archive;
+}
+
+inline auto evolve(const Pop& start, unsigned seed, bool slow, Task task,
+                   unsigned stream, bool frozen) {
+    return search(start,seed,slow,stream,frozen,price(slow),budget,
+                  [&](const Genome& g){ return test(g,slow,seed,task,0); });
 }
 }
