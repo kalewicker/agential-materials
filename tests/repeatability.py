@@ -44,3 +44,11 @@ rows = [dict(stream=i,parent_discovery=int(i<8),offspring_discovery=0,
         for i in range(N)]
 for sign,p in ((-1,Q(1,256)),(1,1)):
     require(summarize(dict(role='case',predicted=sign),rows)['p']==p,'direction')
+
+from tempfile import TemporaryDirectory
+from e2b_repeatability import write_results
+with TemporaryDirectory() as tmp:
+    path = Path(tmp)/'tiny.csv'
+    write_results(path,[dict(role='case',p=tail(96,2),adjusted=6*tail(96,2))])
+    require(all(float(x)>0 for x in path.read_text().splitlines()[1].split(',')[1:]),
+            'small tails preserved')

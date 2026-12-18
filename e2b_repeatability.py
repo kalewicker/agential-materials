@@ -121,6 +121,18 @@ def analyze(items,rows):
     return summaries
 
 
+def write_results(path,summaries):
+    # Preserve small nonzero tails that the shared fixed-decimal writer rounds to zero.
+    output = []
+    for row in summaries:
+        values = dict(row)
+        if row['role']=='case':
+            for field in ('p','adjusted'):
+                values[field] = format(float(row[field]),'.12g')
+        output.append(values)
+    csv_output(path,output)
+
+
 def run(dst):
     dst.mkdir(parents=True)
     items = panel()
@@ -136,7 +148,7 @@ def run(dst):
         r.update(case=a['case'],role=a['role'])
     summaries = analyze(items,rows)
     csv_output(dst/'streams.csv',rows)
-    csv_output(dst/'results.csv',summaries)
+    write_results(dst/'results.csv',summaries)
     passed = sum(r['repeatable'] for r in summaries if r['role']=='case')
     manifest = dict(pairs=PAIR_SHA,screen=SCREEN_SHA,repeatable=passed,
                     evaluations=len(rows)*1664,proposals=len(rows)*1488,

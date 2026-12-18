@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics, a fresh-block replication, a matched mutation assay and a delayed discovery test.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics, a fresh-block replication, a matched mutation assay and two delayed discovery studies.
 
 ## Run the fixtures
 
@@ -236,3 +236,18 @@ done
 ```
 
 Join the screen and pair files on sample_hash. The first column for each side ending in _first is its first successful reproduction round, blank if none. Discovery includes nonelite proposals before selection. Group rates give each contributing block equal weight. Raw follow-up logs use the E2B-005 columns in starts.csv order, parent then offspring, 832 records per side.
+
+## E2B-013 · repeatability across optimizer streams
+
+[Protocol](docs/e2b-013.md) · [Report](reports/e2b-013.md) · [Panel](reports/e2b-013-panel.csv) · [Results](reports/e2b-013-results.csv) · [Streams](reports/e2b-013-streams.csv)
+
+Four of six selected E2B-012 differences repeated in the original direction across 128 fresh streams each. Three favored the offspring and one favored the parent. The comparison uses six matched controls and does not estimate the frequency of neutral benefits in unselected pairs.
+
+```sh
+python3 e2b_repeatability.py runs/repeatability-reproduction
+for name in panel results streams; do
+  cmp reports/e2b-013-$name.csv runs/repeatability-reproduction/$name.csv || exit 1
+done
+```
+
+Build and test first and use a fresh directory. The published E2B-012 CSVs supply the panel. Prediction +1 favors the offspring and −1 favors the parent. Zero denotes an agreeing control. Delta gives the offspring minus parent discovery fraction. Support and against count discordant streams relative to the prediction. Controls have no p-values. Join on sample_hash and stream for individual searches.
