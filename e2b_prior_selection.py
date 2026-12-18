@@ -17,7 +17,7 @@ HISTORIES = ('selected', 'flat')
 base_hits = lru_cache(65536)(score)
 
 
-def replay(f, seed, slow, flat, branch, start, *, last=None, choice=None, fingerprint=None):
+def replay(f, seed, slow, flat, branch, start, *, last=None, choice=None, fingerprint=None, observe_parents=None):
     draws = Random(tape(seed, slow, 0, branch & ~1))
     ties = Random(tape(seed, slow+2, 0, branch & ~1))
     arm, task = 'BC'[slow], 'X' if branch < 12 else 'O'
@@ -32,6 +32,7 @@ def replay(f, seed, slow, flat, branch, start, *, last=None, choice=None, finger
             k = ties.below(j+1)
             priority[j], priority[k] = priority[k], priority[j]
         current = []
+        parents = []
         for i in range(64):
             fields = list(map(int, f.readline().split()))
             if choice is not None:
@@ -55,7 +56,11 @@ def replay(f, seed, slow, flat, branch, start, *, last=None, choice=None, finger
                     else base_hits(c, slow, seed, 0, 0))
             require(actual == hits and assigned == (0 if flat and not branch else hits),
                     'score drift')
+            if observe_parents is not None:
+                parents.append(parent)
             current.append((c, actual, assigned, order))
+        if observe_parents is not None:
+            observe_parents(t, parents)
         previous = current
     if last is not None:
         last.extend(previous)
