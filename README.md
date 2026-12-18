@@ -131,3 +131,18 @@ done
 ```
 
 The raw birth columns are seed, arm (0 B or 1 C), branch, generation, population index, parent index, packed genotype and training hits. Branch 0 is R0. Branches 10/11 cover X and 12/13 cover O, fixed then crossed. Grid columns encode length L and wait W. Summary rates are fractions and pass columns are counts.
+
+## E2B-006 · discovery and selection census
+
+[Protocol](docs/e2b-006.md) · [Report](reports/e2b-006.md) · [Groups](reports/e2b-006-groups.csv) · [Forks](reports/e2b-006-forks.csv) · [Robust candidates](reports/e2b-006-robust.csv)
+
+None of the 90 failed E2B-005 searches generated a robust candidate. All six searches that generated one selected a robust winner. The census reads the original birth archive and verifies its hash. For a fresh checkout, first reproduce E2B-005 as above. With the original local archive, omit the `--births` argument.
+
+```sh
+python3 e2b_census.py runs/census-reproduction --births runs/schedule-reproduction/births.txt
+for name in groups forks robust; do
+  cmp reports/e2b-006-$name.csv runs/census-reproduction/$name.csv || exit 1
+done
+```
+
+Each robust CSV row is one packed genotype in one fork. Copies include all recorded appearances. First and last are generation numbers. Final and winner are indicators. Floor is the lowest held-out cell accuracy. Fork counts refer to distinct genotypes except for the records column. Blank generation or score entries indicate no qualifying candidate.
