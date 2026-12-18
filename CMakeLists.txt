@@ -94,3 +94,8 @@ if(BUILD_TESTING)
   add_test(NAME rescore COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/rescore.py $<TARGET_FILE:am_census>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME pinned COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/pinned.py $<TARGET_FILE:am_activation>
+    $<TARGET_FILE:am_census>)
+endif()
