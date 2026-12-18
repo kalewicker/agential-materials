@@ -107,3 +107,7 @@ if(BUILD_TESTING)
   add_test(NAME lineage COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/lineage.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME selection COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/selection.py)
+endif()
