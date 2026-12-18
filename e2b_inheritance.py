@@ -1,9 +1,10 @@
-"""E2B-009. Replay proposals and inherited populations before diagnostic scoring."""
+"""E2B-009 and E2B-010. Replay proposals and inherited populations before diagnostic scoring."""
 import argparse
 import json
 import subprocess
 from collections import Counter
 from fractions import Fraction as Q
+from math import comb
 from pathlib import Path
 
 from e2b_audit import require, tape, winner
@@ -12,6 +13,7 @@ from e2b_generalization import mean
 from e2b_schedules import Random, fitness, mutate, pack, replay
 
 SEEDS = range(2901,2925)
+REPLICATION = range(3001,3025)
 RULES = ('standard','restricted')
 
 
@@ -136,13 +138,30 @@ def decision(delta,positive,negative):
     return 'diagnose'
 
 
-def run(dst,search,census):
+def replication_stats(deltas):
+    require(len(deltas)==24,'replication block count')
+    positive = sum(d>0 for d in deltas)
+    negative = sum(d<0 for d in deltas)
+    n = positive+negative
+    tail = Q(sum(comb(n,k) for k in range(positive,n+1)),2**n)
+    total = sum(deltas)
+    leave_out = [Q(total-d,23) for d in deltas]
+    labels = {'replicate':'directional replication','investigate cost':'reversal',
+              'diagnose':'inconclusive'}
+    return dict(decision=labels[decision(total,positive,negative)],sign_tail=str(tail),
+                leave_one_min=str(min(leave_out)),leave_one_max=str(max(leave_out)))
+
+
+def run(dst,search,census,replication=False):
+    seeds = REPLICATION if replication else SEEDS
+    mode = 'replication' if replication else 'pilot'
+    require(len(seeds)==24 and set(SEEDS).isdisjoint(REPLICATION),'seed panels')
     dst.mkdir(parents=True)
     raw = dst/'births.txt'
     with raw.open('x') as f:
-        subprocess.run([search,'pilot'],stdout=f,check=True)
+        subprocess.run([search,mode],stdout=f,check=True)
     with raw.open() as f:
-        searches = audit(f,SEEDS)
+        searches = audit(f,seeds)
     require(len(searches)==384 and sum(s[0]['work'] for s in searches)+48*4423680==29417275392,
             'total work')
     rows = score_all(searches,census,dst)
@@ -150,7 +169,9 @@ def run(dst,search,census):
     for field in ('schedule','arm','task','seed'):
         for value in sorted({r[field] for r in rows}):
             groups.append(summarize(value,[r for r in rows if r[field]==value]))
-    blocks = groups[-len(SEEDS):]
+    blocks = groups[-len(seeds):]
+    require([b['group'] for b in blocks]==list(seeds) and all(b['pairs']==8 for b in blocks)
+            and groups[0]['pairs']==192,'paired denominators')
     effect = groups[0]['delta']
     require(effect==mean(b['delta'] for b in blocks),'block weighting')
     positive = sum(b['delta']>0 for b in blocks)
@@ -159,15 +180,18 @@ def run(dst,search,census):
     csv_output(dst/'slots.csv',rows)
     csv_output(dst/'groups.csv',groups)
     manifest = dict(decision=result,positive=positive,negative=negative,
-                    tied=len(blocks)-positive-negative,runner=digest(Path(__file__)),
+                    tied=len(blocks)-positive-negative,mode=mode,seeds=list(seeds),runner=digest(Path(__file__)),
                     search=digest(search),census=digest(census),
                     files={p.name:digest(p) for p in sorted(dst.iterdir())})
+    if replication:
+        manifest.update(replication_stats([b['delta'] for b in blocks]))
     (dst/'audit.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print('Audit passed',result,positive,negative)
+    print('Audit passed',manifest['decision'],positive,negative)
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('destination',type=Path)
+    parser.add_argument('--replication',action='store_true',help='use the E2B-010 panel')
     args = parser.parse_args()
-    run(args.destination,ROOT/'build/am_inheritance',ROOT/'build/am_census')
+    run(args.destination,ROOT/'build/am_inheritance',ROOT/'build/am_census',args.replication)

@@ -66,7 +66,9 @@ int main(int argc, char** argv) try {
         block(95,std::cout);
     } else if (argc==2 && std::string(argv[1])=="pilot") {
         for (unsigned seed=2901; seed<=2924; ++seed) block(seed,std::cout);
-    } else throw std::invalid_argument("expected fixture or pilot");
+    } else if (argc==2 && std::string(argv[1])=="replication") {
+        for (unsigned seed=3001; seed<=3024; ++seed) block(seed,std::cout);
+    } else throw std::invalid_argument("expected fixture, pilot or replication");
     if (!std::cout) throw std::runtime_error("write failure");
 } catch (const std::exception& e) {
     std::cerr << e.what() << '\n';

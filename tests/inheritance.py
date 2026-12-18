@@ -46,3 +46,14 @@ for field in (6,7,9):
         require(str(e) in ('proposal replay','training hits','inheritance mismatch'),'wrong rejection')
         continue
     raise AssertionError('accepted corruption')
+
+# Replication preflight uses synthetic block summaries only.
+from e2b_inheritance import REPLICATION, SEEDS, replication_stats, Q
+require(list(REPLICATION)==list(range(3001,3025)) and set(REPLICATION).isdisjoint(SEEDS),
+        'replication seeds')
+stats = replication_stats([Q(1,8)]*8+[0]*16)
+require(stats==dict(decision='directional replication',sign_tail='1/256',
+                    leave_one_min='7/184',leave_one_max='1/23'),'replication sensitivity')
+require(replication_stats([-1]*24)['decision']=='reversal','reversal')
+require(replication_stats([0]*24)['sign_tail']=='1','ties')
+require(replication_stats([1,-Q(1,8)]+[0]*22)['decision']=='inconclusive','mixed signs')
