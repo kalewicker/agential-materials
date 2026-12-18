@@ -148,8 +148,10 @@ struct Generation {
         for (unsigned i=0; i<population; ++i) order[i] = i;
         return order;
     }();
-    bool better(unsigned a, unsigned b) const {
-        return fitness[a]==fitness[b] ? priority[a]<priority[b] : fitness[a]>fitness[b];
+    std::array<unsigned,population> tournament_priority = priority;
+    bool better(unsigned a, unsigned b, bool tournament=false) const {
+        const auto& rank = tournament ? tournament_priority : priority;
+        return fitness[a]==fitness[b] ? rank[a]<rank[b] : fitness[a]>fitness[b];
     }
     unsigned winner(unsigned omit=population) const {
         unsigned best = omit==0 ? 1 : 0;
@@ -182,7 +184,7 @@ inline auto search(const Pop& start, unsigned seed, bool slow, unsigned stream,
                     auto best = rng.below(population);
                     for (int j=0; j<2; ++j) {
                         auto challenger = rng.below(population);
-                        if (prev.better(challenger,best)) best=challenger;
+                        if (prev.better(challenger,best,true)) best=challenger;
                     }
                     gen.parent[i] = best;
                 }

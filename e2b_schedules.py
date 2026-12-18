@@ -74,7 +74,7 @@ def fitness(code,arm,task,seed,crossed):
 
 
 def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=None,
-           expression_mask=255, pin_pulse=None, priorities=None):
+           expression_mask=255, pin_pulse=None, priorities=None, tournament_orders=None):
     # Schedule IDs 11 and 13 reuse their fixed sibling's stream.
     rng = Random(tape(seed,slow,0,branch & ~1 if stream is None else stream))
     previous = []
@@ -82,9 +82,12 @@ def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=Non
         current = []
         if previous:
             order = priorities[t-2] if priorities is not None else range(64)
+            tournament = order if tournament_orders is None else tournament_orders[t-2]
             def rank(j):
                 return -previous[j][2], order[j]
             elite = sorted(range(64),key=rank)[:2]
+            def tournament_rank(j):
+                return -previous[j][2], tournament[j]
         for i in range(64):
             line = records.readline()
             require(bool(line),'truncated archive')
@@ -93,7 +96,7 @@ def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=Non
             if not previous:
                 expected,p = start[i],0
             else:
-                p = elite[i] if i<2 else min((rng.below(64) for _ in range(3)),key=rank)
+                p = elite[i] if i<2 else min((rng.below(64) for _ in range(3)),key=tournament_rank)
                 expected = previous[p][1]
                 if i>=2:
                     expected = mutate(expected,rng)

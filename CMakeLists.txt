@@ -119,3 +119,7 @@ if(BUILD_TESTING)
   add_test(NAME exploration COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/exploration.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME factorial COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/factorial.py $<TARGET_FILE:am_activation>)
+endif()

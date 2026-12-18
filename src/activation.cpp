@@ -6,8 +6,9 @@ using namespace am::junction;
 
 int main(int argc, char** argv) try {
     const bool ties = argc == 2 && std::string_view(argv[1]) == "ties";
-    const bool pin = ties || (argc == 2 && std::string_view(argv[1]) == "pin");
-    if (argc != 1 && !pin) throw std::invalid_argument("expected pin or ties");
+    const bool factorial = argc == 2 && std::string_view(argv[1]) == "factorial";
+    const bool pin = factorial || ties || (argc == 2 && std::string_view(argv[1]) == "pin");
+    if (argc != 1 && !pin) throw std::invalid_argument("expected pin, ties or factorial");
     constexpr unsigned seed = 3212, horizon = 13, charge = 128*(24+13*18);
     const auto bank = training(seed,contextual,false);
     unsigned stream,blocked;
@@ -17,8 +18,11 @@ int main(int argc, char** argv) try {
         if (!(std::cin >> blocked >> code) || stream>=65536 || blocked>1)
             throw std::invalid_argument("bad activation assignment");
         unsigned shuffled = 0;
-        if (ties && (!(std::cin >> shuffled) || shuffled>1))
+        if ((ties || factorial) && (!(std::cin >> shuffled) || shuffled>1))
             throw std::invalid_argument("bad tie policy");
+        unsigned tournament = shuffled;
+        if (factorial && (!(std::cin >> tournament) || tournament>1))
+            throw std::invalid_argument("bad tournament policy");
         Pop start;
         start.fill(unpack(code));
         const int weight = start.front().w[3];
@@ -31,9 +35,12 @@ int main(int argc, char** argv) try {
         };
         am::Pcg32 priority_rng(mix((uint64_t(seed)<<32) | (2u<<16) | stream));
         auto prioritize = [&](unsigned t, Generation& gen, const Generation*) {
-            if (shuffled && t<horizon) {
+            if ((shuffled || tournament) && t<horizon) {
+                auto order = gen.priority;
                 for (unsigned n=population; n>1; --n)
-                    std::swap(gen.priority[n-1], gen.priority[priority_rng.below(n)]);
+                    std::swap(order[n-1], order[priority_rng.below(n)]);
+                if (shuffled) gen.priority = order;
+                if (tournament) gen.tournament_priority = order;
             }
         };
         auto archive = search(start,seed,true,stream,false,charge,charge*population*horizon,
