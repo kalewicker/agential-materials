@@ -90,3 +90,7 @@ if(BUILD_TESTING)
   add_test(NAME portability COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/portability.py $<TARGET_FILE:am_schedules>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME rescore COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/rescore.py $<TARGET_FILE:am_census>)
+endif()
