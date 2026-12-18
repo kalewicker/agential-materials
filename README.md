@@ -146,3 +146,18 @@ done
 ```
 
 Each robust CSV row is one packed genotype in one fork. Copies include all recorded appearances. First and last are generation numbers. Final and winner are indicators. Floor is the lowest held-out cell accuracy. Fork counts refer to distinct genotypes except for the records column. Blank generation or score entries indicate no qualifying candidate.
+
+## E2B-007 · one-call mutation accessibility
+
+[Protocol](docs/e2b-007.md) · [Report](reports/e2b-007.md) · [Parents](reports/e2b-007-parents.csv) · [Groups](reports/e2b-007-groups.csv) · [Robust outcomes](reports/e2b-007-robust.csv)
+
+No founder or failing winner had a robust one-call neighbor. Among the six passing winners, an average of 69.33% of genotype-changing mutations preserved robustness. Build and test as above. For a fresh checkout first reproduce E2B-005. With the original local archive, omit the births argument.
+
+```sh
+python3 e2b_neighbors.py runs/neighbors-reproduction --births runs/schedule-reproduction/births.txt
+for name in parents groups robust; do
+  cmp reports/e2b-007-$name.csv runs/neighbors-reproduction/$name.csv || exit 1
+done
+```
+
+In the CSVs, units give mutation probability numerators out of 4,096 per parent. Rank and edit counts describe robust outcomes only. Group counts and units sum across the indicated assignments. Probability and given_change are means over parents, the latter conditional on a genotype change. Draws and observed_robust count nonelite mutation calls from the exact parent in the original search and their passing offspring. Founder and winner rows can refer to the same draws.
