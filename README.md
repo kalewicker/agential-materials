@@ -266,3 +266,18 @@ done
 ```
 
 Mask and nonzero columns describe the inherited connection, including when expression is blocked. Clamp split marks the first training score difference between ordinary and blocked runs at the same weight. Restored rows rescore archived blocked proposals without reranking. Training hits always refer to the actual search. Round 0 is initialization. Missing events are blank. Contrast deltas are left minus right fractions.
+
+## E2B-015 · portability across founders
+
+[Protocol](docs/e2b-015.md) · [Report](reports/e2b-015.md) · [Panel](reports/e2b-015-panel.csv) · [Founders](reports/e2b-015-founders.csv) · [Contrasts](reports/e2b-015-groups.csv) · [Streams](reports/e2b-015-streams.csv) · [Timing](reports/e2b-015-divergence.csv)
+
+Among 32 eligible R0 founders, eight favored the disabled pulse weight −3 over −1 and 24 tied with no discoveries. The mean difference was +4.30 percentage points. Only one founder strictly ordered all three weights. Build and test first, then run from the repository root with a fresh destination.
+
+```sh
+python3 e2b_portability.py runs/portability-reproduction
+for name in panel founders groups streams divergence; do
+  cmp reports/e2b-015-$name.csv runs/portability-reproduction/$name.csv || exit 1
+done
+```
+
+Seed identifies the founder, while the challenge bank remains fixed at 3212. In the founder table numeral suffixes 3, 2 and 1 represent weights −3, −2 and −1. Units count successful initial mutation draws out of 4,096. Discovery and winner columns count streams out of 16. Group deltas are left minus right fractions. Only the primary contrast has a registered sign test.
