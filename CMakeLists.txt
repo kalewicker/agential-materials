@@ -61,3 +61,9 @@ if(BUILD_TESTING)
   add_test(NAME paths COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/paths.py)
 endif()
+add_executable(am_inheritance src/inheritance.cpp)
+if(BUILD_TESTING)
+  add_test(NAME inheritance COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/inheritance.py $<TARGET_FILE:am_inheritance>
+    $<TARGET_FILE:am_schedules> $<TARGET_FILE:am_census>)
+endif()

@@ -154,9 +154,14 @@ struct Generation {
     }
 };
 
-template<class Score>
+struct KeepProposals {
+    void operator()(unsigned, Generation&, const Generation*) const {}
+};
+
+template<class Score, class Inherit=KeepProposals>
 inline auto search(const Pop& start, unsigned seed, bool slow, unsigned stream,
-                   bool frozen, unsigned charge, unsigned limit, Score score) {
+                   bool frozen, unsigned charge, unsigned limit, Score score,
+                   Inherit inherit = {}) {
     Pcg32 rng(mix((uint64_t(seed)<<32) | (unsigned(slow)<<16) | stream));
     std::vector<Generation> archive(generations(slow));
     unsigned work = 0;
@@ -185,6 +190,7 @@ inline auto search(const Pop& start, unsigned seed, bool slow, unsigned stream,
             work += charge;
             gen.fitness[i] = score(gen.genomes[i]);
         }
+        inherit(t+1,gen,t ? &archive[t-1] : nullptr);
     }
     if (work!=limit) throw std::runtime_error("incomplete round");
     return archive;
