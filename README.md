@@ -251,3 +251,18 @@ done
 ```
 
 Build and test first and use a fresh directory. The published E2B-012 CSVs supply the panel. Prediction +1 favors the offspring and −1 favors the parent. Zero denotes an agreeing control. Delta gives the offspring minus parent discovery fraction. Support and against count discordant streams relative to the prediction. Controls have no p-values. Join on sample_hash and stream for individual searches.
+
+## E2B-014 · inactive pulse weight and later discovery
+
+[Protocol](docs/e2b-014.md) · [Report](reports/e2b-014.md) · [Groups](reports/e2b-014-groups.csv) · [Contrasts](reports/e2b-014-contrasts.csv) · [Streams](reports/e2b-014-streams.csv) · [Timing](reports/e2b-014-divergence.csv)
+
+In one selected founder, ordinary searches discovered robust controllers in 93, 57 and 17 of 256 matched streams for starting weights −3, −2 and −1. Re-enabling inherited expression only for offline scoring after blocked evolution yielded 41, 19 and 6 discoveries. Build and test first, then reproduce with a fresh directory.
+
+```sh
+python3 e2b_activation.py runs/activation-reproduction
+for name in groups contrasts streams divergence; do
+  cmp reports/e2b-014-$name.csv runs/activation-reproduction/$name.csv || exit 1
+done
+```
+
+Mask and nonzero columns describe the inherited connection, including when expression is blocked. Clamp split marks the first training score difference between ordinary and blocked runs at the same weight. Restored rows rescore archived blocked proposals without reranking. Training hits always refer to the actual search. Round 0 is initialization. Missing events are blank. Contrast deltas are left minus right fractions.

@@ -1,0 +1,8 @@
+left_mode,left_weight,right_mode,right_weight,left_only,right_only,both,neither,delta,p,adjusted,supported
+ordinary,-3,ordinary,-1,76,0,17,163,0.2968750000,1.32348898008e-23,3.97046694025e-23,1
+ordinary,-3,ordinary,-2,36,0,57,163,0.1406250000,1.45519152284e-11,1.45519152284e-11,1
+ordinary,-2,ordinary,-1,40,0,17,199,0.1562500000,9.09494701773e-13,1.81898940355e-12,1
+restored,-3,restored,-1,35,0,6,215,0.1367187500,,,
+ordinary,-3,restored,-3,52,0,41,163,0.2031250000,,,
+ordinary,-2,restored,-2,38,0,19,199,0.1484375000,,,
+ordinary,-1,restored,-1,11,0,6,239,0.0429687500,,,
