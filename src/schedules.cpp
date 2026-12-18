@@ -51,7 +51,9 @@ int main(int argc, char** argv) try {
         for (unsigned seed=2501; seed<=2512; ++seed) block(seed,std::cout);
     } else if (argc==2 && std::string(argv[1])=="neutral-sample") {
         for (unsigned seed=3101; seed<=3124; ++seed) block(seed,std::cout);
-    } else throw std::invalid_argument("expected fixture, pilot or neutral-sample");
+    } else if (argc==2 && std::string(argv[1])=="delayed-sample") {
+        for (unsigned seed=3201; seed<=3224; ++seed) block(seed,std::cout);
+    } else throw std::invalid_argument("unknown schedule panel");
     if (!std::cout) throw std::runtime_error("write failure");
 } catch (const std::exception& e) {
     std::cerr << e.what() << '\n';

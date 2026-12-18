@@ -161,9 +161,9 @@ struct KeepProposals {
 template<class Score, class Inherit=KeepProposals>
 inline auto search(const Pop& start, unsigned seed, bool slow, unsigned stream,
                    bool frozen, unsigned charge, unsigned limit, Score score,
-                   Inherit inherit = {}) {
+                   Inherit inherit = {}, unsigned horizon = 0) {
     Pcg32 rng(mix((uint64_t(seed)<<32) | (unsigned(slow)<<16) | stream));
-    std::vector<Generation> archive(generations(slow));
+    std::vector<Generation> archive(horizon ? horizon : generations(slow));
     unsigned work = 0;
     for (unsigned t=0; t<archive.size(); ++t) {
         auto& gen = archive[t];

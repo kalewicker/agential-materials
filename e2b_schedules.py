@@ -73,11 +73,11 @@ def fitness(code,arm,task,seed,crossed):
     return hits
 
 
-def replay(records,seed,slow,branch,start):
+def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=None):
     # Schedule IDs 11 and 13 reuse their fixed sibling's stream.
-    rng = Random(tape(seed,slow,0,branch & ~1))
+    rng = Random(tape(seed,slow,0,branch & ~1 if stream is None else stream))
     previous = []
-    for t in range(1,1+(36 if slow else 40)):
+    for t in range(1,1+(horizon or (36 if slow else 40))):
         current = []
         if previous:
             best = winner(previous)
@@ -104,6 +104,8 @@ def replay(records,seed,slow,branch,start):
                 value = score(code,slow,seed,0,0)
             require(hits==value,'training fitness')
             current.append((parent,code,hits))
+        if observe is not None:
+            observe(t,current)
         previous = current
     return previous[winner(previous)][1:]
 

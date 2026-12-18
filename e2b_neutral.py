@@ -19,11 +19,11 @@ COUNT = 64
 active = lru_cache(65536)(effective)
 
 
-def sample(identity,records):
+def sample(identity,records,*,experiment='E2B-011',count=COUNT):
     history = {}
     eligible = []
     proposals = 0
-    prefix = 'E2B-011/{seed}/{arm}/{task}/{schedule}'.format(**identity)
+    prefix = experiment+'/{seed}/{arm}/{task}/{schedule}'.format(**identity)
     for t,i,parent,code,hits in records:
         if t>1 and i>=2:
             proposals += 1
@@ -33,13 +33,13 @@ def sample(identity,records):
                 eligible.append((token,t,i,parent,old,code,hits))
         history[t,i] = code,hits
     pairs = [dict(identity,generation=t,index=i,parent_index=p,parent=a,offspring=b,hits=h,
-                  sample_hash=token) for token,t,i,p,a,b,h in sorted(eligible)[:COUNT]]
+                  sample_hash=token) for token,t,i,p,a,b,h in sorted(eligible)[:count]]
     return pairs,dict(identity,proposals=proposals,eligible=len(eligible),sampled=len(pairs))
 
 
-def freeze(path,dst):
+def freeze(path,dst,*,seeds=SEEDS,experiment='E2B-011',count=COUNT):
     with path.open() as f:
-        slots = audit(f,SEEDS)
+        slots = audit(f,seeds)
     pairs,ledger = [],[]
     with path.open() as f:
         for (seed,slow,b),rows in groupby((tuple(map(int,line.split())) for line in f),
@@ -49,11 +49,12 @@ def freeze(path,dst):
             context = dict(seed=seed,arm='BC'[slow],task='X' if b<12 else 'O',
                            schedule='crossed' if b%2 else 'fixed')
             require(all(slots[len(ledger)][k]==v for k,v in context.items()),'context order')
-            selected,summary = sample(context,(r[3:] for r in rows))
+            selected,summary = sample(context,(r[3:] for r in rows),
+                                      experiment=experiment,count=count)
             pairs.extend(selected)
             ledger.append(summary)
     require(len(ledger)==192 and sum(r['proposals'] for r in ledger)==440448,'sample budget')
-    require(all(r['sampled']==min(COUNT,r['eligible']) for r in ledger),'sample count')
+    require(all(r['sampled']==min(count,r['eligible']) for r in ledger),'sample count')
     csv_output(dst/'ledger.csv',ledger)
     csv_output(dst/'sample.csv',pairs)
     sha = digest(dst/'sample.csv')
