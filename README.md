@@ -326,3 +326,18 @@ done
 ```
 
 Score is the pulse weight used at evaluation. Final includes elites. Best index identifies the highest-ranked passing final member under the original training order. Hits always describe training. Last round refers to nonelite proposals. An absent archive had a discovery and no final pass. Deficit and tie together count all outranked archives. Blank fields indicate missing events.
+
+## E2B-019 · ancestry of passing proposals
+
+[Protocol](docs/e2b-019.md) · [Report](reports/e2b-019.md) · [Groups](reports/e2b-019-groups.csv) · [Founders](reports/e2b-019-founders.csv) · [Pairs](reports/e2b-019-pairs.csv) · [Streams](reports/e2b-019-streams.csv) · [Passing births](reports/e2b-019-roots.csv)
+
+After reproducing E2B-017 and E2B-018 above, run from the repository root with a fresh destination.
+
+```sh
+python3 e2b_lineage.py runs/lineage-reproduction --source runs/pinned-reproduction --scores runs/retention-reproduction
+for name in groups founders pairs streams roots; do
+  cmp reports/e2b-019-$name.csv runs/lineage-reproduction/$name.csv || exit 1
+done
+```
+
+Each root is a passing nonelite birth identified by round and population index. Descendants include elite copies and the root at birth. Stream counts use the union across roots. In the roots table first_gap is the first round without a passing descendant, extinction the first without any descendant and recovery the first later pass in that lineage. In the streams table first_empty and sustained_empty refer to the entire population. Childless applies only to absent archives and means no passing root produced a direct child. Blank fields indicate inapplicable or unobserved events through round 12.
