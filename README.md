@@ -1,6 +1,8 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics, a fresh-block replication, a matched mutation assay and two delayed discovery studies.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The project currently tests this question in a small routing model.
+
+[Progress review through E2B-028](reports/progress-through-e2b-028.md) summarizes the evidence, compares discovery with final selection and recommends the next experiment.
 
 ## Run the fixtures
 
