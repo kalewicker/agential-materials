@@ -115,3 +115,7 @@ if(BUILD_TESTING)
   add_test(NAME ties COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/ties.py $<TARGET_FILE:am_activation>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME exploration COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/exploration.py)
+endif()
