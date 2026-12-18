@@ -67,3 +67,7 @@ if(BUILD_TESTING)
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/inheritance.py $<TARGET_FILE:am_inheritance>
     $<TARGET_FILE:am_schedules> $<TARGET_FILE:am_census>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME neutral COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/neutral.py $<TARGET_FILE:am_neighbors>)
+endif()
