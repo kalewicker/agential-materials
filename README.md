@@ -341,3 +341,18 @@ done
 ```
 
 Each root is a passing nonelite birth identified by round and population index. Descendants include elite copies and the root at birth. Stream counts use the union across roots. In the roots table first_gap is the first round without a passing descendant, extinction the first without any descendant and recovery the first later pass in that lineage. In the streams table first_empty and sustained_empty refer to the entire population. Childless applies only to absent archives and means no passing root produced a direct child. Blank fields indicate inapplicable or unobserved events through round 12.
+
+## E2B-020 · tournament exposure and elite decisions
+
+[Protocol](docs/e2b-020.md) · [Report](reports/e2b-020.md) · [Groups](reports/e2b-020-groups.csv) · [Streams](reports/e2b-020-streams.csv) · [Extinctions](reports/e2b-020-terminal.csv) · [Transitions](reports/e2b-020-transitions.csv) · [Pairs](reports/e2b-020-pairs.csv)
+
+Use the published E2B-019 tables and the birth logs from the E2B-017 reproduction.
+
+```sh
+python3 e2b_selection.py runs/selection-reproduction --source runs/pinned-reproduction
+for name in groups streams transitions terminal pairs; do
+  cmp reports/e2b-020-$name.csv runs/selection-reproduction/$name.csv || exit 1
+done
+```
+
+Score identifies the evaluation weight. Group counts describe first reproduction per passing birth unless prefixed terminal, which counts whole archives. Transitions include all descendants of each root. Elite counts copies and exclusion compares the best member with the second elite when no copy was made. Exposed counts tournaments sampling at least one member. Child round identifies the new generation. In pairs, split compares the first differing parent slot with the first discovery slot. Shared birth requires matching round, index, parent index and genome. Blank fields indicate missing or inapplicable events.
