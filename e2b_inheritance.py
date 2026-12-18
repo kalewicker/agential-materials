@@ -17,7 +17,9 @@ REPLICATION = range(3001,3025)
 RULES = ('standard','restricted')
 
 
-def challenge(records,seed,slow,branch,restricted,founder):
+def challenge(records,seed,slow,branch,restricted,founder,*,shuffled=None):
+    if shuffled:
+        priorities = Random(tape(seed,slow+2,0,branch & ~1))
     rng = Random(tape(seed,slow,0,branch & ~1))
     arm,task = 'BC'[slow],'X' if branch<12 else 'O'
     generations = 36 if slow else 40
@@ -28,17 +30,18 @@ def challenge(records,seed,slow,branch,restricted,founder):
     for t in range(1,generations+1):
         current = []
         if previous:
-            best = winner(previous)
-            elite = (best,winner(previous,best))
+            elite = sorted(range(64),key=lambda j:(-previous[j][2],order[j]))[:2]
         for i in range(64):
             fields = list(map(int,records.readline().split()))
+            if shuffled is not None:
+                require(len(fields)==11 and fields.pop()==shuffled,'tie policy order')
             require(len(fields)==10 and fields[:5]==[seed,slow,branch,t,i],'birth order')
             parent,proposal,hits,rule,inherited = fields[5:]
             require(rule==restricted,'rule order')
             p,expected = 0,founder
             if previous:
                 p = elite[i] if i<2 else max((rng.below(64) for _ in range(3)),
-                                              key=lambda j:(previous[j][2],-j))
+                                              key=lambda j:(previous[j][2],-order[j]))
                 expected = previous[p][1]
                 if i>=2:
                     expected = mutate(expected,rng)
@@ -56,6 +59,11 @@ def challenge(records,seed,slow,branch,restricted,founder):
                             expected = previous[p][1]
             require(inherited==expected,'inheritance mismatch')
             current.append((p,inherited,hits))
+        order = list(range(64))
+        if shuffled:
+            for j in range(63,0,-1):
+                k = priorities.below(j+1)
+                order[j],order[k] = order[k],order[j]
         previous = current
         if t>1:
             population = {c for _,c,_ in current}
@@ -63,7 +71,7 @@ def challenge(records,seed,slow,branch,restricted,founder):
             diversity.append(len(population))
     require(draws==62*(generations-1) and sum(blocked.values())==neutral*restricted,'ledger')
     require(retained<=set(first)|{founder},'unknown inherited code')
-    _,code,hits = previous[winner(previous)]
+    _,code,hits = min(enumerate(previous),key=lambda item:(-item[1][2],order[item[0]]))[1]
     row = dict(seed=seed,arm=arm,task=task,schedule='crossed' if branch%2 else 'fixed',
                rule=RULES[restricted],founder=founder,winner=code,hits=hits,
                evaluations=64*generations,work=64*generations*128*(24+13*(16+2*slow)),

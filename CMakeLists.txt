@@ -127,3 +127,7 @@ if(BUILD_TESTING)
   add_test(NAME copying COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/copying.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME inheritance_ties COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/inheritance_ties.py $<TARGET_FILE:am_inheritance>)
+endif()
