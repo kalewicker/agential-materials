@@ -149,3 +149,7 @@ if(BUILD_TESTING)
   add_test(NAME acquisition COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/acquisition.py $<TARGET_FILE:am_acquisition>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME precision COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/precision.py)
+endif()
