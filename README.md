@@ -371,3 +371,18 @@ done
 ```
 
 The ties mode of am_activation expects stream, blocked flag, founder code and shuffled flag per line. Priority is shuffled once per parent generation using a separate random generator. Evaluation fixes the pulse weight at −3 after training at −1. Restored means expression was blocked during training. Present means at least one passing final member. Extinct means no descendant of a passing birth remained. Loss means descendants remained but none passed. Gains and losses compare final passage on paired streams. Deltas are randomized minus index fractions. Only ordinary final presence has a registered sign test.
+
+## E2B-022 · reproduction and exploration
+
+[Protocol](docs/e2b-022.md) · [Report](reports/e2b-022.md) · [All rounds](reports/e2b-022-rounds.csv) · [Founders](reports/e2b-022-founders.csv) · [Streams](reports/e2b-022-streams.csv)
+
+After reproducing E2B-021 above, run the census in a fresh directory.
+
+```sh
+python3 e2b_exploration.py runs/exploration-reproduction --source runs/ties-reproduction
+for name in rounds founders streams; do
+  cmp reports/e2b-022-$name.csv runs/exploration-reproduction/$name.csv || exit 1
+done
+```
+
+The rounds table gives paired contrasts for each generation. Founders and streams show round 12. Cumulative counts include all earlier nonelite proposals in the same archive. Restored denotes blocked training with the block removed at the common −3 readout. Early and elite give parent shares from indices 0–15 and 0–1. Concentration sums squared parent shares. Depth counts mutation calls along ancestry. Deltas are random minus index. Gains, losses and ties refer to streams, while positive, negative and tied refer to founders.
