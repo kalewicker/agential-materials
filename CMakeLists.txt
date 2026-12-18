@@ -111,3 +111,7 @@ if(BUILD_TESTING)
   add_test(NAME selection COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/selection.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME ties COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/ties.py $<TARGET_FILE:am_activation>)
+endif()

@@ -143,8 +143,13 @@ using Pop = std::array<Genome,population>;
 struct Generation {
     Pop genomes{};
     std::array<unsigned,population> parent{}, fitness{};
+    std::array<unsigned,population> priority = [] {
+        std::array<unsigned,population> order{};
+        for (unsigned i=0; i<population; ++i) order[i] = i;
+        return order;
+    }();
     bool better(unsigned a, unsigned b) const {
-        return fitness[a]==fitness[b] ? a<b : fitness[a]>fitness[b];
+        return fitness[a]==fitness[b] ? priority[a]<priority[b] : fitness[a]>fitness[b];
     }
     unsigned winner(unsigned omit=population) const {
         unsigned best = omit==0 ? 1 : 0;
