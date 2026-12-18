@@ -80,3 +80,9 @@ if(BUILD_TESTING)
   add_test(NAME repeatability COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/repeatability.py $<TARGET_FILE:am_delayed>)
 endif()
+add_executable(am_activation src/activation.cpp)
+if(BUILD_TESTING)
+  add_test(NAME activation COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/activation.py $<TARGET_FILE:am_activation>
+    $<TARGET_FILE:am_delayed> $<TARGET_FILE:am_census>)
+endif()

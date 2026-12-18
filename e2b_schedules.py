@@ -73,7 +73,8 @@ def fitness(code,arm,task,seed,crossed):
     return hits
 
 
-def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=None):
+def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=None,
+           expression_mask=255):
     # Schedule IDs 11 and 13 reuse their fixed sibling's stream.
     rng = Random(tape(seed,slow,0,branch & ~1 if stream is None else stream))
     previous = []
@@ -98,6 +99,7 @@ def replay(records,seed,slow,branch,start,*,stream=None,horizon=None,observe=Non
             require((p,expected)==(parent,code),'birth replay')
             if branch:
                 mask,weights = decode(code)
+                mask &= expression_mask
                 active = pack(255,[v if mask>>j&1 and j!=2 else 0 for j,v in enumerate(weights)])
                 value = fitness(active,'BC'[slow],'X' if branch<12 else 'O',seed,branch%2)
             else:
