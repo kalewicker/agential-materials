@@ -416,3 +416,19 @@ done
 ```
 
 Rule codes use elite then tournament order, I for index and R for random. Restored denotes blocked training. Initial counts uninterrupted elite copies before the first mutation call. Later copies are split into before_change (after a call but before any genotype change), reverted (back at founder code) and other (different code). Changes counts calls changing genotype. Long rounds counts initial copies on paths with at least six initial copies, averaged over all paths. Combined contrasts are RR minus II, single differences RI minus IR. Gains and losses count streams with positive or negative contrasts. Positive and negative count founders.
+
+## E2B-025 · inheritance under shuffled challenge ties
+
+[Protocol](docs/e2b-025.md) · [Report](reports/e2b-025.md) · [Effects](reports/e2b-025-effects.csv) · [Blocks](reports/e2b-025-blocks.csv) · [Groups](reports/e2b-025-groups.csv) · [Searches](reports/e2b-025-slots.csv)
+
+Build and test first. Four batches of 12 fresh seed blocks run in parallel. Use a new output directory and check the raw results before comparing the published summaries.
+
+```sh
+python3 e2b_inheritance_ties.py runs/inheritance-ties-reproduction
+python3 e2b_recount_025.py runs/inheritance-ties-reproduction
+for name in effects blocks groups slots; do
+  cmp reports/e2b-025-$name.csv runs/inheritance-ties-reproduction/$name.csv || exit 1
+done
+```
+
+Policy identifies the challenge tie order. Both policies share the original index-ranked R0 founder per arm. Discovery includes nonelite proposals before replacement. Retained passage counts any passing inherited member after initialization. Effects are standard minus restricted fractions. Interaction is the shuffled effect minus the index effect. Only the shuffled inheritance contrast has a registered sign test.
