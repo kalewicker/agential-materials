@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, three bounded E2B evolutionary pilots and two exhaustive frozen-policy diagnostics.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots and five retrospective diagnostics.
 
 ## Run the fixtures
 
@@ -176,3 +176,18 @@ done
 ```
 
 Primary and alternate paths end at the earliest robust generation, with the lowest index designated primary. Failed paths end at the paired schedule's final training winner. Sequence IDs group identical genotype histories including copies. Units are robust mutation draws out of 4,096. The leader is the lowest index with maximum training hits. Rank counts strictly better scores plus one. First-access fields exclude the successful terminal birth. Blank entries mean unavailable or inapplicable.
+
+## E2B-009 · inheritance of neutral changes
+
+[Protocol](docs/e2b-009.md) · [Report](reports/e2b-009.md) · [Groups and blocks](reports/e2b-009-groups.csv) · [Search outcomes](reports/e2b-009-slots.csv)
+
+Standard inheritance produced robust offspring in 42/192 searches versus 14/192 when changed offspring tying their parents were replaced by parent copies. Eight blocks favored standard inheritance and 16 tied. The pilot met its criterion for a separate replication. For deterministic engineering replay after building and testing, use a fresh directory.
+
+```sh
+python3 e2b_inheritance.py runs/inheritance-reproduction
+for name in slots groups; do
+  cmp reports/e2b-009-$name.csv runs/inheritance-reproduction/$name.csv || exit 1
+done
+```
+
+The local birth log uses the E2B-005 columns with the proposed code and its training hits. Challenge rows append the restriction flag and retained code. R0 rows keep the original eight fields. Discovery counts nonelite proposals before replacement. First gives the first successful generation or is blank. Diversity averages the number of distinct retained genotypes after initialization. Group deltas are standard minus restricted discovery fractions. Hits, distinct and diversity are group means. Other rule-specific group columns are counts.
