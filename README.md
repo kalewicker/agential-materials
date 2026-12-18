@@ -281,3 +281,18 @@ done
 ```
 
 Seed identifies the founder, while the challenge bank remains fixed at 3212. In the founder table numeral suffixes 3, 2 and 1 represent weights −3, −2 and −1. Units count successful initial mutation draws out of 4,096. Discovery and winner columns count streams out of 16. Group deltas are left minus right fractions. Only the primary contrast has a registered sign test.
+
+## E2B-016 · scoring versus search history
+
+[Protocol](docs/e2b-016.md) · [Report](reports/e2b-016.md) · [Grid](reports/e2b-016-matrix.csv) · [Contrasts](reports/e2b-016-effects.csv) · [Pairs](reports/e2b-016-paired.csv) · [Founders](reports/e2b-016-founders.csv) · [Streams](reports/e2b-016-streams.csv)
+
+Holding the E2B-015 archives fixed, the −3 versus −1 diagonal gap was 5.27 percentage points. Changing the scoring weight contributed 4.49 points and changing the search history contributed 0.78. After reproducing E2B-015 above, run the following from the repository root.
+
+```sh
+python3 e2b_rescore.py runs/rescore-reproduction --source runs/portability-reproduction
+for name in matrix founders effects paired streams; do
+  cmp reports/e2b-016-$name.csv runs/rescore-reproduction/$name.csv || exit 1
+done
+```
+
+History is the starting weight. Weight is the scoring override, with inherited indicating no override and any counting the union across legal overrides. Restored means expression was blocked during search and the clamp removed for evaluation. Paired left and right are −3 and −1 on the named axis. Deltas and founder contrasts are fractions. First-round and index fields are blank for misses.
