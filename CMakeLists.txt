@@ -131,3 +131,8 @@ if(BUILD_TESTING)
   add_test(NAME inheritance_ties COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/inheritance_ties.py $<TARGET_FILE:am_inheritance>)
 endif()
+add_executable(am_prior_selection src/prior_selection.cpp)
+if(BUILD_TESTING)
+  add_test(NAME prior_selection COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/prior_selection.py $<TARGET_FILE:am_prior_selection>)
+endif()
