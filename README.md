@@ -432,3 +432,19 @@ done
 ```
 
 Policy identifies the challenge tie order. Both policies share the original index-ranked R0 founder per arm. Discovery includes nonelite proposals before replacement. Retained passage counts any passing inherited member after initialization. Effects are standard minus restricted fractions. Interaction is the shuffled effect minus the index effect. Only the shuffled inheritance contrast has a registered sign test.
+
+## E2B-026 · prior selection and later acquisition
+
+[Protocol](docs/e2b-026.md) · [Report](reports/e2b-026.md) · [Decision](reports/e2b-026-decision.csv) · [Groups](reports/e2b-026-groups.csv) · [Founders](reports/e2b-026-founders.csv) · [Challenges](reports/e2b-026-slots.csv)
+
+After building and testing, run in a fresh directory. The four batches use disjoint sets of 12 seeds each.
+
+```sh
+python3 e2b_prior_selection.py runs/prior-selection-reproduction
+python3 e2b_recount_026.py runs/prior-selection-reproduction
+for name in decision groups founders slots; do
+  cmp reports/e2b-026-$name.csv runs/prior-selection-reproduction/$name.csv || exit 1
+done
+```
+
+Selected and flat differ only in whether R0 training hits influence selection, including the choice of founder. R0 hits are out of eight. Probe scores are out of 32. Entry and final minima are worst-cell success fractions. Gained and lost track transitions between the founder and final training winner. Shared final counts are restricted to paired cases where both founders failed. The primary delta is selected minus flat final passage across all assigned challenges.
