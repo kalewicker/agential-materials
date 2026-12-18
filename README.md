@@ -161,3 +161,18 @@ done
 ```
 
 In the CSVs, units give mutation probability numerators out of 4,096 per parent. Rank and edit counts describe robust outcomes only. Group counts and units sum across the indicated assignments. Probability and given_change are means over parents, the latter conditional on a genotype change. Draws and observed_robust count nonelite mutation calls from the exact parent in the original search and their passing offspring. Founder and winner rows can refer to the same draws.
+
+## E2B-008 · ancestry of first robust offspring
+
+[Protocol](docs/e2b-008.md) · [Report](reports/e2b-008.md) · [Path summaries](reports/e2b-008-paths.csv) · [Generation records](reports/e2b-008-steps.csv)
+
+Three of six primary paths first gained access to robust offspring through a fitness-neutral edit. The other three improved. The six searches represent four distinct genotype sequences. Build and test as above. On a fresh checkout reproduce E2B-005 first. With the original local archive omit the births argument.
+
+```sh
+python3 e2b_paths.py runs/paths-reproduction --births runs/schedule-reproduction/births.txt
+for name in paths steps; do
+  cmp reports/e2b-008-$name.csv runs/paths-reproduction/$name.csv || exit 1
+done
+```
+
+Primary and alternate paths end at the earliest robust generation, with the lowest index designated primary. Failed paths end at the paired schedule's final training winner. Sequence IDs group identical genotype histories including copies. Units are robust mutation draws out of 4,096. The leader is the lowest index with maximum training hits. Rank counts strictly better scores plus one. First-access fields exclude the successful terminal birth. Blank entries mean unavailable or inapplicable.

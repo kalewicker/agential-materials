@@ -1,0 +1,14 @@
+seed,arm,task,schedule,kind,end_index,sequence,end_generation,first_access,opening_edit,opening_change,opening_units,opening_rank,leader_at_opening,mask_only_units,weight_only_units,lost_access,first_leader_access,declines,neutral_edits,delay,direct_parent_units,final_edit,final_change
+2509,B,X,fixed,failed,0,1,40,,,,,,,,,0,,0,3,,,copy,0
+2509,B,X,crossed,primary,50,2,32,24,gate 0 to 1,0,6,1,0,,,0,30,0,13,8,406,noise -1 to 0,62
+2509,B,O,fixed,primary,23,3,7,4,gate 0 to 1 + pulse_gate_on,2,406,1,406,3,6,0,4,0,2,3,406,noise -1 to 0,90
+2509,B,O,fixed,alternate,33,3,7,4,gate 0 to 1 + pulse_gate_on,2,406,1,406,3,6,0,4,0,2,3,406,noise -1 to 0,90
+2509,B,O,crossed,failed,0,4,40,,,,,,,,,0,,0,0,,,copy,0
+2510,B,O,fixed,primary,59,5,24,22,cue_channel 1 to 2,0,3,1,0,,,0,,0,14,2,3,gate_on + cue_channel 2 to 3,111
+2510,B,O,crossed,primary,59,5,24,22,cue_channel 1 to 2,0,3,1,0,,,0,,0,14,2,3,gate_on + cue_channel 2 to 3,97
+2511,B,X,fixed,primary,28,6,40,39,gate 5 to 4,15,354,1,354,,,0,38,0,14,1,354,pulse_gate -4 to -5,15
+2511,B,X,fixed,alternate,40,7,40,38,gate 5 to 4,15,354,1,354,,,0,38,0,14,2,354,pulse_gate -4 to -5,15
+2511,B,X,fixed,alternate,47,8,40,38,gate 5 to 4,15,354,1,354,,,0,38,0,14,2,354,gate 4 to 3,15
+2511,B,X,crossed,primary,28,6,40,39,gate 5 to 4,18,354,1,354,,,0,38,0,14,1,354,pulse_gate -4 to -5,18
+2511,B,X,crossed,alternate,40,7,40,38,gate 5 to 4,18,354,1,354,,,0,38,0,14,2,354,pulse_gate -4 to -5,18
+2511,B,X,crossed,alternate,47,8,40,38,gate 5 to 4,18,354,1,354,,,0,38,0,14,2,354,gate 4 to 3,18
