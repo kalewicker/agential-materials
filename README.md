@@ -401,3 +401,18 @@ done
 ```
 
 Rule codes give elite then tournament priorities. I uses the lower index and R uses a shuffled order shared by all randomized decisions in a round. Restored denotes blocked training. Behaviors count distinct gate trajectories through round 12, depth counts mean ancestral mutation calls for final nonelite children, and discovery and final means are fractions. Single difference is RI minus IR. The suffix on a simple effect identifies the other rule held fixed. Only the blocked behavioral single difference has a registered sign test.
+
+## E2B-024 · timing of elite copies
+
+[Protocol](docs/e2b-024.md) · [Report](reports/e2b-024.md) · [Means](reports/e2b-024-groups.csv) · [Prefix lengths](reports/e2b-024-prefixes.csv) · [Contrasts](reports/e2b-024-effects.csv) · [Founders](reports/e2b-024-founders.csv) · [Streams](reports/e2b-024-streams.csv)
+
+After reproducing E2B-023, run the census in a fresh directory.
+
+```sh
+python3 e2b_copying.py runs/copying-reproduction --source runs/factorial-reproduction
+for name in groups prefixes effects founders streams; do
+  cmp reports/e2b-024-$name.csv runs/copying-reproduction/$name.csv || exit 1
+done
+```
+
+Rule codes use elite then tournament order, I for index and R for random. Restored denotes blocked training. Initial counts uninterrupted elite copies before the first mutation call. Later copies are split into before_change (after a call but before any genotype change), reverted (back at founder code) and other (different code). Changes counts calls changing genotype. Long rounds counts initial copies on paths with at least six initial copies, averaged over all paths. Combined contrasts are RR minus II, single differences RI minus IR. Gains and losses count streams with positive or negative contrasts. Positive and negative count founders.
