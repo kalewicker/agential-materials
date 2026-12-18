@@ -136,3 +136,7 @@ if(BUILD_TESTING)
   add_test(NAME prior_selection COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/prior_selection.py $<TARGET_FILE:am_prior_selection>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME founder_choice COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/founder_choice.py $<TARGET_FILE:am_prior_selection>)
+endif()

@@ -17,7 +17,7 @@ HISTORIES = ('selected', 'flat')
 base_hits = lru_cache(65536)(score)
 
 
-def replay(f, seed, slow, flat, branch, start):
+def replay(f, seed, slow, flat, branch, start, *, last=None, choice=None, fingerprint=None):
     draws = Random(tape(seed, slow, 0, branch & ~1))
     ties = Random(tape(seed, slow+2, 0, branch & ~1))
     arm, task = 'BC'[slow], 'X' if branch < 12 else 'O'
@@ -33,7 +33,12 @@ def replay(f, seed, slow, flat, branch, start):
             priority[j], priority[k] = priority[k], priority[j]
         current = []
         for i in range(64):
-            *identity, parent, c, actual, assigned, order = map(int, f.readline().split())
+            fields = list(map(int, f.readline().split()))
+            if choice is not None:
+                require(len(fields) == 12 and fields.pop() == choice, 'choice order')
+            *identity, parent, c, actual, assigned, order = fields
+            if fingerprint is not None:
+                fingerprint.update(bytes((parent, actual, assigned, order)) + c.to_bytes(5, 'big'))
             require(identity == [seed, slow, flat, branch, t, i], 'record order')
             require(order == priority[i], 'priority drift')
             if previous:
@@ -52,6 +57,8 @@ def replay(f, seed, slow, flat, branch, start):
                     'score drift')
             current.append((c, actual, assigned, order))
         previous = current
+    if last is not None:
+        last.extend(previous)
     champion = max(previous, key=lambda item: (item[2], -item[3]))
     return champion[0], champion[1], proposals
 
