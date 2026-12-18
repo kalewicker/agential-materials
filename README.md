@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots and five retrospective diagnostics.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics and a fresh-block replication.
 
 ## Run the fixtures
 
@@ -191,3 +191,18 @@ done
 ```
 
 The local birth log uses the E2B-005 columns with the proposed code and its training hits. Challenge rows append the restriction flag and retained code. R0 rows keep the original eight fields. Discovery counts nonelite proposals before replacement. First gives the first successful generation or is blank. Diversity averages the number of distinct retained genotypes after initialization. Group deltas are standard minus restricted discovery fractions. Hits, distinct and diversity are group means. Other rule-specific group columns are counts.
+
+## E2B-010 · fresh-block replication
+
+[Protocol](docs/e2b-010.md) · [Report](reports/e2b-010.md) · [Groups and blocks](reports/e2b-010-groups.csv) · [Search outcomes](reports/e2b-010-slots.csv)
+
+Standard inheritance produced robust offspring in 21/192 searches versus 12/192 under restriction. The direction replicated across fresh blocks, with a smaller advantage of 4.69 percentage points. Five blocks favored standard inheritance and 19 tied. Reproduce using the same build and CSV definitions as E2B-009, with a fresh output directory.
+
+```sh
+python3 e2b_inheritance.py runs/replication-reproduction --replication
+for name in slots groups; do
+  cmp reports/e2b-010-$name.csv runs/replication-reproduction/$name.csv || exit 1
+done
+```
+
+The replication flag selects seeds 3001–3024. The local audit manifest records the exact sign-test tail and the range of effects when omitting one block at a time as fractions.
