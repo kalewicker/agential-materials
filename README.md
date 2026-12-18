@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics and a fresh-block replication.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics, a fresh-block replication and a matched mutation assay.
 
 ## Run the fixtures
 
@@ -206,3 +206,18 @@ done
 ```
 
 The replication flag selects seeds 3001–3024. The local audit manifest records the exact sign-test tail and the range of effects when omitting one block at a time as fractions.
+
+## E2B-011 · neutral changes at fixed diversity
+
+[Protocol](docs/e2b-011.md) · [Report](reports/e2b-011.md) · [Groups](reports/e2b-011-groups.csv) · [Blocks](reports/e2b-011-blocks.csv) · [Pairs](reports/e2b-011-pairs.csv) · [Ledger](reports/e2b-011-ledger.csv)
+
+At equal starting diversity the mean one-call probability rose by 0.0992 percentage points among changes from failing parents. Eight offspring passed directly. Among the 11,653 pairs where both still failed, the result was inconclusive. Reproduce after building and testing, using a fresh directory.
+
+```sh
+python3 e2b_neutral.py runs/neutral-reproduction
+for name in groups blocks pairs ledger; do
+  cmp reports/e2b-011-$name.csv runs/neutral-reproduction/$name.csv || exit 1
+done
+```
+
+The ledger gives eligible and sampled counts per search. In the pairs file, each member's units are robust draws out of 4,096. Delta is offspring minus parent. Changed delta excludes unchanged copies and uses a denominator of 3,200. Group probabilities are fractions averaged equally across nonempty seed blocks. Blank block probabilities indicate an empty stratum. Each sampled event keeps its original generation and population indices.
