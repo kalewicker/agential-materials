@@ -464,3 +464,19 @@ done
 ```
 
 The first letter controls selection during R0 reproduction and the second controls selection of the founder. S uses actual hits and F uses only shuffled priority. Same-slot and same-founder counts compare the two choices within a population. Probe scores are out of 32. Pair outcomes use final winner passage. Shared counts cover only pairs where both founders failed at entry. Contrasts are left minus right fractions. Only SS minus FS has a registered sign test.
+
+## E2B-028 · additional evolution after an initial solution
+
+[Protocol](docs/e2b-028.md) · [Report](reports/e2b-028.md) · [Screen](reports/e2b-028-screen.csv) · [Decision](reports/e2b-028-decision.csv) · [Groups](reports/e2b-028-groups.csv) · [Founders](reports/e2b-028-founders.csv) · [Challenges](reports/e2b-028-slots.csv)
+
+Build and test first. Use a fresh destination. The runner freezes the eligibility ledger before launching any histories.
+
+```sh
+python3 e2b_ceiling.py runs/ceiling-reproduction
+python3 e2b_recount_028.py runs/ceiling-reproduction
+for name in screen decision groups founders slots; do
+  cmp reports/e2b-028-$name.csv runs/ceiling-reproduction/$name.csv || exit 1
+done
+```
+
+Initial and late refer to the shuffled training winners at the first and last R0 generations. Source slot identifies the generation-one ancestor. Perfect counts starting members scoring 8/8. Probe scores are out of 32. Gained requires an entry failure and a genetically changed final winner that passes. The paired counts and primary delta compare gains, late minus initial. Shared final counts cover pairs where both founders failed at entry.
