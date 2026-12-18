@@ -1,6 +1,6 @@
 # Agential Materials
 
-[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics, a fresh-block replication and a matched mutation assay.
+[Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The implementation includes evaluator fixtures, two P04 engineering diagnostics, four bounded E2B evolutionary pilots, five retrospective diagnostics, a fresh-block replication, a matched mutation assay and a delayed discovery test.
 
 ## Run the fixtures
 
@@ -221,3 +221,18 @@ done
 ```
 
 The ledger gives eligible and sampled counts per search. In the pairs file, each member's units are robust draws out of 4,096. Delta is offspring minus parent. Changed delta excludes unchanged copies and uses a denominator of 3,200. Group probabilities are fractions averaged equally across nonempty seed blocks. Blank block probabilities indicate an empty stratum. Each sampled event keeps its original generation and population indices.
+
+## E2B-012 · delayed discovery
+
+[Protocol](docs/e2b-012.md) · [Report](reports/e2b-012.md) · [Pairs](reports/e2b-012-pairs.csv) · [Groups](reports/e2b-012-groups.csv) · [Blocks](reports/e2b-012-blocks.csv) · [Screen](reports/e2b-012-screen.csv) · [Assignments](reports/e2b-012-assignments.csv)
+
+Among 722 matched pairs with zero initial one-step access, 31 offspring starts and 29 parent starts discovered robust descendants within 12 rounds. The block-weighted difference was +0.26 percentage points and fell to zero on removing one block. Reproduce after building and testing using a fresh directory.
+
+```sh
+python3 e2b_delayed.py runs/delayed-reproduction
+for name in screen assignments pairs groups blocks; do
+  cmp reports/e2b-012-$name.csv runs/delayed-reproduction/$name.csv || exit 1
+done
+```
+
+Join the screen and pair files on sample_hash. The first column for each side ending in _first is its first successful reproduction round, blank if none. Discovery includes nonelite proposals before selection. Group rates give each contributing block equal weight. Raw follow-up logs use the E2B-005 columns in starts.csv order, parent then offspring, 832 records per side.
