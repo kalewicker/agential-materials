@@ -1,0 +1,3 @@
+mode,streams,index_discovery,index_present,index_extinct,index_loss,random_discovery,random_present,random_extinct,random_loss,delta_discovery,delta_present,delta_extinct,delta_loss,gains,losses,n,positive,negative,tied,drop_min,drop_max,p,supported
+ordinary,2048,76,44,32,0,100,68,32,0,0.0117187500,0.0117187500,0.0000000000,0.0000000000,49,25,32,7,1,24,0.0080645161,0.0126008065,0.03515625,1
+restored,2048,65,16,49,0,89,34,53,2,0.0117187500,0.0087890625,0.0019531250,0.0009765625,33,15,32,7,1,24,0.0055443548,0.0095766129,,

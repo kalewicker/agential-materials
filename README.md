@@ -356,3 +356,18 @@ done
 ```
 
 Score identifies the evaluation weight. Group counts describe first reproduction per passing birth unless prefixed terminal, which counts whole archives. Transitions include all descendants of each root. Elite counts copies and exclusion compares the best member with the second elite when no copy was made. Exposed counts tournaments sampling at least one member. Child round identifies the new generation. In pairs, split compares the first differing parent slot with the first discovery slot. Shared birth requires matching round, index, parent index and genome. Blank fields indicate missing or inapplicable events.
+
+## E2B-021 · random versus index tie-breaking
+
+[Protocol](docs/e2b-021.md) · [Report](reports/e2b-021.md) · [Contrasts](reports/e2b-021-groups.csv) · [Founders](reports/e2b-021-founders.csv) · [State pairs](reports/e2b-021-pairs.csv) · [Streams](reports/e2b-021-streams.csv)
+
+Build and test first, then run with a fresh destination. This experiment uses the published E2B-015 founder panel.
+
+```sh
+python3 e2b_ties.py runs/ties-reproduction
+for name in groups founders pairs streams; do
+  cmp reports/e2b-021-$name.csv runs/ties-reproduction/$name.csv || exit 1
+done
+```
+
+The ties mode of am_activation expects stream, blocked flag, founder code and shuffled flag per line. Priority is shuffled once per parent generation using a separate random generator. Evaluation fixes the pulse weight at −3 after training at −1. Restored means expression was blocked during training. Present means at least one passing final member. Extinct means no descendant of a passing birth remained. Loss means descendants remained but none passed. Gains and losses compare final passage on paired streams. Deltas are randomized minus index fractions. Only ordinary final presence has a registered sign test.
