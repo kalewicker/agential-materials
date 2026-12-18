@@ -386,3 +386,18 @@ done
 ```
 
 The rounds table gives paired contrasts for each generation. Founders and streams show round 12. Cumulative counts include all earlier nonelite proposals in the same archive. Restored denotes blocked training with the block removed at the common −3 readout. Early and elite give parent shares from indices 0–15 and 0–1. Concentration sums squared parent shares. Depth counts mutation calls along ancestry. Deltas are random minus index. Gains, losses and ties refer to streams, while positive, negative and tied refer to founders.
+
+## E2B-023 · elite and tournament tie rules
+
+[Protocol](docs/e2b-023.md) · [Report](reports/e2b-023.md) · [Cell means](reports/e2b-023-groups.csv) · [Contrasts](reports/e2b-023-effects.csv) · [Founders](reports/e2b-023-founders.csv) · [Streams](reports/e2b-023-streams.csv)
+
+Build and test first. The four search batches use disjoint streams and are merged in assignment order. Run from the project root with a fresh destination.
+
+```sh
+python3 e2b_factorial.py runs/factorial-reproduction
+for name in groups effects founders streams; do
+  cmp reports/e2b-023-$name.csv runs/factorial-reproduction/$name.csv || exit 1
+done
+```
+
+Rule codes give elite then tournament priorities. I uses the lower index and R uses a shuffled order shared by all randomized decisions in a round. Restored denotes blocked training. Behaviors count distinct gate trajectories through round 12, depth counts mean ancestral mutation calls for final nonelite children, and discovery and final means are fractions. Single difference is RI minus IR. The suffix on a simple effect identifies the other rule held fixed. Only the blocked behavioral single difference has a registered sign test.
