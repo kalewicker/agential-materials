@@ -448,3 +448,19 @@ done
 ```
 
 Selected and flat differ only in whether R0 training hits influence selection, including the choice of founder. R0 hits are out of eight. Probe scores are out of 32. Entry and final minima are worst-cell success fractions. Gained and lost track transitions between the founder and final training winner. Shared final counts are restricted to paired cases where both founders failed. The primary delta is selected minus flat final passage across all assigned challenges.
+
+## E2B-027 · reproduction versus founder choice
+
+[Protocol](docs/e2b-027.md) · [Report](reports/e2b-027.md) · [Groups](reports/e2b-027-groups.csv) · [Contrasts](reports/e2b-027-effects.csv) · [Pairs](reports/e2b-027-pairs.csv) · [Blocks](reports/e2b-027-blocks.csv) · [Founders](reports/e2b-027-founders.csv) · [Challenges](reports/e2b-027-slots.csv)
+
+After building and testing, run from the project root with a fresh destination. Each R0 population supplies both founder choices. The four parallel batches use independent seed ranges.
+
+```sh
+python3 e2b_founder_choice.py runs/founder-choice-reproduction
+python3 e2b_recount_027.py runs/founder-choice-reproduction
+for name in groups effects pairs blocks founders slots; do
+  cmp reports/e2b-027-$name.csv runs/founder-choice-reproduction/$name.csv || exit 1
+done
+```
+
+The first letter controls selection during R0 reproduction and the second controls selection of the founder. S uses actual hits and F uses only shuffled priority. Same-slot and same-founder counts compare the two choices within a population. Probe scores are out of 32. Pair outcomes use final winner passage. Shared counts cover only pairs where both founders failed at entry. Contrasts are left minus right fractions. Only SS minus FS has a registered sign test.
