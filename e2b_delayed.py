@@ -67,8 +67,8 @@ def screen(dst):
     return pairs
 
 
-def requests(pairs):
-    return ''.join(f"{r['seed']} {int(r['arm']=='C')} {r['branch']} {r['rank']} "
+def requests(pairs,*,fresh=False):
+    return ''.join(f"{r['seed']} {int(r['arm']=='C')} {r['branch']} {r['stream'] if fresh else r['rank']} "
                    f"{r['parent']} {r['offspring']}\n" for r in pairs)
 
 
@@ -98,10 +98,11 @@ def endpoints(result,good):
                 winner=winner,hits=hits,winner_pass=passed,diversity=diversity)
 
 
-def follow(dst,pairs):
+def follow(dst,pairs,*,fresh=False):
     raw = dst/'follow.txt'
     with raw.open('x') as f:
-        subprocess.run([ROOT/'build/am_delayed'],input=requests(pairs),text=True,stdout=f,check=True)
+        command = [ROOT/'build/am_delayed'] + (['fresh'] if fresh else [])
+        subprocess.run(command,input=requests(pairs,fresh=fresh),text=True,stdout=f,check=True)
     require(digest(dst/'starts.csv')==(dst/'starts.sha256').read_text().strip(),'assignments changed')
     contexts = defaultdict(set)
     results = []

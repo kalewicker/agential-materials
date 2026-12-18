@@ -76,3 +76,7 @@ if(BUILD_TESTING)
   add_test(NAME delayed COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/delayed.py $<TARGET_FILE:am_delayed>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME repeatability COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/repeatability.py $<TARGET_FILE:am_delayed>)
+endif()
