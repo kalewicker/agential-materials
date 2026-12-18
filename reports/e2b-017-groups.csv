@@ -1,0 +1,5 @@
+mode,endpoint,streams,minus3,minus1,only3,only1,both,neither,n,positive,negative,tied,delta,drop_min,drop_max,p,supported
+ordinary,discovery,1024,43,31,12,0,31,981,32,5,0,27,0.0117187500,0.0080645161,0.0120967742,0.03125,1
+ordinary,winner_pass,1024,40,11,29,0,11,984,32,8,0,24,0.0283203125,0.0211693548,0.0292338710,,
+restored,discovery,1024,26,26,0,0,26,998,32,0,0,32,0.0000000000,0.0000000000,0.0000000000,,
+restored,winner_pass,1024,0,0,0,0,0,1024,32,0,0,32,0.0000000000,0.0000000000,0.0000000000,,

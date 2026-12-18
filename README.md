@@ -296,3 +296,18 @@ done
 ```
 
 History is the starting weight. Weight is the scoring override, with inherited indicating no override and any counting the union across legal overrides. Restored means expression was blocked during search and the clamp removed for evaluation. Paired left and right are −3 and −1 on the named axis. Deltas and founder contrasts are fractions. First-round and index fields are blank for misses.
+
+## E2B-017 · fixed training weights
+
+[Protocol](docs/e2b-017.md) · [Report](reports/e2b-017.md) · [Contrasts](reports/e2b-017-groups.csv) · [Founders](reports/e2b-017-founders.csv) · [Streams](reports/e2b-017-streams.csv)
+
+After building and testing, reproduce the fixed-weight searches from the published E2B-015 panel in a fresh directory.
+
+```sh
+python3 e2b_pinned.py runs/pinned-reproduction
+for name in groups founders streams; do
+  cmp reports/e2b-017-$name.csv runs/pinned-reproduction/$name.csv || exit 1
+done
+```
+
+Training identifies the pinned pulse weight. Restored rows use blocked training. All discoveries and winner passes use the common −3 score with the inherited mask. Winner codes and hits describe training. Split columns give the first round of training score or parent disagreement within the pair. Blank event fields mean no event. Deltas are fractions for −3 minus −1. Only ordinary discovery has a registered sign test.
