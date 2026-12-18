@@ -1,0 +1,9 @@
+stage,arm,task,scheduled,entry,clear,ambiguous,entry_anchors,final,final_anchors,retained,nonelite_retained,clamp_loss,absent,extinct,descendants_failed,lower,tie,winner
+early,B,V,24,1,23,0,23,7,17,5,5,0,17,0,0,0,0,6
+early,B,P,24,0,24,0,23,8,17,2,2,0,16,0,0,0,0,8
+early,C,V,24,0,24,0,24,7,19,7,7,0,16,0,0,0,1,7
+early,C,P,24,0,24,0,24,5,22,4,4,0,18,0,0,0,1,5
+late,B,V,24,2,20,2,20,18,20,10,10,0,6,0,0,0,0,16
+late,B,P,24,1,23,0,20,12,21,10,10,0,12,0,0,0,0,11
+late,C,V,24,2,19,3,24,9,24,2,2,1,13,0,0,0,2,7
+late,C,P,24,3,20,1,24,6,24,2,2,0,13,0,0,0,4,4

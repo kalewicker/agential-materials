@@ -2,7 +2,7 @@
 
 [Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The project currently tests this question in a small routing model.
 
-[Progress review through E2B-028](reports/progress-through-e2b-028.md) summarizes the evidence, compares discovery with final selection and recommends the next experiment.
+[E2B-029](reports/e2b-029.md) measured acquisition and retention on two different routing rules. The pilot stopped at its precision requirement. The earlier [progress review through E2B-028](reports/progress-through-e2b-028.md) summarizes the evidence, compares discovery with final selection and recommends the next experiment.
 
 ## Run the fixtures
 
@@ -482,3 +482,19 @@ done
 ```
 
 Initial and late refer to the shuffled training winners at the first and last R0 generations. Source slot identifies the generation-one ancestor. Perfect counts starting members scoring 8/8. Probe scores are out of 32. Gained requires an entry failure and a genetically changed final winner that passes. The paired counts and primary delta compare gains, late minus initial. Shared final counts cover pairs where both founders failed at entry.
+
+## E2B-029 · acquisition and retention across two routing rules
+
+[Protocol](docs/e2b-029.md) · [Report](reports/e2b-029.md) · [Decision](reports/e2b-029-decision.csv) · [Contrasts](reports/e2b-029-contrasts.csv) · [Blocks](reports/e2b-029-blocks.csv) · [Groups](reports/e2b-029-groups.csv) · [Forks](reports/e2b-029-slots.csv) · [Ancestry](reports/e2b-029-checkpoints.csv)
+
+Check the published outcome without a build using `python3 e2b_recount_029.py reports`. For a deterministic reproduction, build and test first and use a fresh directory.
+
+```sh
+python3 e2b_acquisition.py runs/acquisition-reproduction
+python3 e2b_recount_029.py runs/acquisition-reproduction
+for name in slots checkpoints groups blocks contrasts decision; do
+  cmp reports/e2b-029-$name.csv runs/acquisition-reproduction/$name.csv || exit 1
+done
+```
+
+V avoids the signed blockage and P follows pulse parity. Both require a correct first delivery from memory. Forks with frozen = 1 suppress mutation. Each checkpoint row refers to the final training winner's direct ancestry. Generation one holds copies of the entry founder. Cells 0–5 cross cue lengths 1, 4, 5 with blank waits 0, 3 in length-major order. Each cell scores 32 whole episodes. The clamp suppresses the trace at evaluation only.
