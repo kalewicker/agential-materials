@@ -99,3 +99,7 @@ if(BUILD_TESTING)
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/pinned.py $<TARGET_FILE:am_activation>
     $<TARGET_FILE:am_census>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME retention COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/retention.py)
+endif()
