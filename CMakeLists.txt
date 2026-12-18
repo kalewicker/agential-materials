@@ -52,3 +52,8 @@ if(BUILD_TESTING)
   add_test(NAME census COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/census.py $<TARGET_FILE:am_census>)
 endif()
+add_executable(am_neighbors src/neighbors.cpp)
+if(BUILD_TESTING)
+  add_test(NAME neighbors COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/neighbors.py $<TARGET_FILE:am_neighbors> $<TARGET_FILE:am_census>)
+endif()

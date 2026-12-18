@@ -128,7 +128,8 @@ inline Genome fresh(Pcg32& rng) {
     for (int& v : g.w) v = int(rng.below(15))-7;
     return g;
 }
-inline void mutate(Genome& g, Pcg32& rng) {
+template<class Draws>
+inline void mutate(Genome& g, Draws& rng) {
     if (rng.below(8)==0) g.mask ^= 1u<<rng.below(8);
     if (rng.below(4)<3) {
         auto& v = g.w[rng.below(8)];
