@@ -86,3 +86,7 @@ if(BUILD_TESTING)
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/activation.py $<TARGET_FILE:am_activation>
     $<TARGET_FILE:am_delayed> $<TARGET_FILE:am_census>)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME portability COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/portability.py $<TARGET_FILE:am_schedules>)
+endif()

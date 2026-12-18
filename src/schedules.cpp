@@ -5,11 +5,12 @@
 using namespace am::junction;
 
 namespace {
-void block(unsigned seed, std::ostream& out) {
+void block(unsigned seed, std::ostream& out, bool founders_only=false) {
     am::Pcg32 rng(seed);
     Pop start;
     for (auto& g : start) g = fresh(rng);
     for (bool slow : {false,true}) {
+        if (founders_only && !slow) continue;
         auto save = [&](int id, const auto& history) {
             unsigned t = 0;
             for (const auto& gen : history) {
@@ -21,6 +22,7 @@ void block(unsigned seed, std::ostream& out) {
         };
         auto history = evolve(start,seed,slow,base,0,false);
         save(0,history);
+        if (founders_only) continue;
         Pop clones;
         clones.fill(history.back().genomes[history.back().winner()]);
         for (Task task : {contextual,ordered}) for (bool crossed : {false,true}) {
@@ -53,6 +55,10 @@ int main(int argc, char** argv) try {
         for (unsigned seed=3101; seed<=3124; ++seed) block(seed,std::cout);
     } else if (argc==2 && std::string(argv[1])=="delayed-sample") {
         for (unsigned seed=3201; seed<=3224; ++seed) block(seed,std::cout);
+    } else if (argc==2 && std::string(argv[1])=="founders") {
+        for (unsigned seed=3501; seed<=3596; ++seed) block(seed,std::cout,true);
+    } else if (argc==2 && std::string(argv[1])=="founder-fixture") {
+        block(95,std::cout,true);
     } else throw std::invalid_argument("unknown schedule panel");
     if (!std::cout) throw std::runtime_error("write failure");
 } catch (const std::exception& e) {

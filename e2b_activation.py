@@ -134,7 +134,7 @@ def departure(ordinary,blocked):
     return None
 
 
-def audit(f,codes,streams):
+def audit(f,codes,streams,*,check_end=True):
     keys,events,starts = set(),[],{}
     for stream in streams:
         trees = {(w,b):read_tree(f,stream,b,codes[w]) for w in WEIGHTS for b in (False,True)}
@@ -154,11 +154,12 @@ def audit(f,codes,streams):
                         keys.add(expressed(c,True))
         if (stream+1)%32==0:
             print('Replayed through',stream,flush=True)
-    require(not f.read(),'extra births')
+    if check_end:
+        require(not f.read(),'extra births')
     return keys,events,starts
 
 
-def outcome(tree,good,blocked):
+def outcome(tree,good,blocked,*,allow_first=False):
     best = winner(tree[-1])
     _,code,hits = tree[-1][best]
     first = next(((t,i) for t,i,_,c,_ in locations(tree)
@@ -166,7 +167,7 @@ def outcome(tree,good,blocked):
     ancestry = None
     if first:
         t,i = first
-        require(t>1,'unexpected first-round discovery')
+        require(t>1 or allow_first,'unexpected first-round discovery')
         for j in range(t,0,-1):
             p,c,_ = tree[j][i]
             if c&BIT:
