@@ -103,3 +103,7 @@ if(BUILD_TESTING)
   add_test(NAME retention COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/retention.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME lineage COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/lineage.py)
+endif()
