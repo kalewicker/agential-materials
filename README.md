@@ -311,3 +311,18 @@ done
 ```
 
 Training identifies the pinned pulse weight. Restored rows use blocked training. All discoveries and winner passes use the common −3 score with the inherited mask. Winner codes and hits describe training. Split columns give the first round of training score or parent disagreement within the pair. Blank event fields mean no event. Deltas are fractions for −3 minus −1. Only ordinary discovery has a registered sign test.
+
+## E2B-018 · final presence and ranking
+
+[Protocol](docs/e2b-018.md) · [Report](reports/e2b-018.md) · [Groups](reports/e2b-018-groups.csv) · [Paired states](reports/e2b-018-pairs.csv) · [Founders](reports/e2b-018-founders.csv) · [Streams](reports/e2b-018-streams.csv)
+
+After reproducing E2B-017, use its raw archives and a fresh destination.
+
+```sh
+python3 e2b_retention.py runs/retention-reproduction --source runs/pinned-reproduction
+for name in groups founders pairs streams; do
+  cmp reports/e2b-018-$name.csv runs/retention-reproduction/$name.csv || exit 1
+done
+```
+
+Score is the pulse weight used at evaluation. Final includes elites. Best index identifies the highest-ranked passing final member under the original training order. Hits always describe training. Last round refers to nonelite proposals. An absent archive had a discovery and no final pass. Deficit and tie together count all outranked archives. Blank fields indicate missing events.
