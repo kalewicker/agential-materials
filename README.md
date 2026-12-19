@@ -6,6 +6,8 @@
 
 [E7-001](reports/e7-001.md) checks experience dependence using hand-built recurrent and plastic controllers. Both produced identical actions at matched update gains.
 
+[E7-002](reports/e7-002.md) tests interference in shared memory. Correcting a prediction improved reversal accuracy while reducing retention of an unchanged association.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -529,3 +531,19 @@ cmp reports/e7-001-groups.csv runs/experience-reproduction/groups.csv
 ```
 
 L0 stores an association as recurrent activity. L2 stores it as a local weight. The suffix gives the update gain. Reversal changes the map between rounds. Opposite is a control that inverts the entire history while retaining the original test target. The irrelevant condition averages all four maps equally. These are hand-built fixtures.
+
+## E7-002 · shared memory and interference
+
+[Protocol](docs/e7-002.md) · [Report](reports/e7-002.md) · [Probe scores](reports/e7-002-groups.csv) · [Joint outcomes](reports/e7-002-endpoints.csv) · [Contrasts](reports/e7-002-contrasts.csv) · [Ledger](reports/e7-002-manifest.json)
+
+Reproduce this finite Python census in a fresh directory.
+
+```sh
+python3 e7_interference.py runs/interference-reproduction
+for name in groups endpoints contrasts; do
+  cmp reports/e7-002-$name.csv runs/interference-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-002-manifest.json runs/interference-reproduction/manifest.json
+```
+
+Load 1 inserts associations C and D in place of two blank ticks. Reverse 1 switches A at tick five. Each endpoint row counts 384 informative schedules. The columns ab4 and ab5 require both A and B correct at that tick. The column lost_b counts B correct at tick two and wrong at tick five. The all5 column requires all four correct and applies only with load. Contrast values are fractions. Inverted histories change the outcomes during exposure and leave test targets unchanged.

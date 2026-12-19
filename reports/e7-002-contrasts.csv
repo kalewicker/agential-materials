@@ -1,0 +1,9 @@
+geometry,model,rule,interference,joint,all_four,residual_minus_add
+orthogonal,L0,add,0.0,0.5,0.5,
+orthogonal,L0,residual,0.0,1.0,1.0,0.5
+orthogonal,L2,add,0.0,0.5,0.5,
+orthogonal,L2,residual,0.0,1.0,1.0,0.5
+altered,L0,add,-0.0625,0.484375,0.453125,
+altered,L0,residual,-0.25,0.78125,0.609375,0.296875
+altered,L2,add,-0.0625,0.484375,0.453125,
+altered,L2,residual,-0.25,0.78125,0.609375,0.296875
