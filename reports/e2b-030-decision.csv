@@ -1,0 +1,2 @@
+cap,baseline,limit,independent_floor,shared_tasks,shared_minimum,shared_lower,shared_upper,independent_tasks,independent_minimum,independent_lower,independent_upper,action
+549462343680,0.05774705379690138,0.05,0.052241946332487216,3,0.06256735501076803,0.043030414780894005,0.07953048552611333,16,0.0531720273522989,0.04278402183239193,0.06005476315243184,pause

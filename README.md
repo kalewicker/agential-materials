@@ -2,7 +2,7 @@
 
 [Research plan v1.1](docs/levin_inspired_research_program_v1.1.md) asks whether accumulated abilities make the next heritable solution easier to acquire. The project currently tests this question in a small routing model.
 
-[E2B-029](reports/e2b-029.md) measured acquisition and retention on two different routing rules. The pilot stopped at its precision requirement. The earlier [progress review through E2B-028](reports/progress-through-e2b-028.md) summarizes the evidence, compares discovery with final selection and recommends the next experiment.
+[E2B-030](reports/e2b-030.md) found that neither modeled expansion of the task panel met the precision target at fixed work. Confirmation of the fading trace is paused. See the [E2B-029 acquisition pilot](reports/e2b-029.md) and [progress review through E2B-028](reports/progress-through-e2b-028.md) for the underlying experiments.
 
 ## Run the fixtures
 
@@ -498,3 +498,19 @@ done
 ```
 
 V avoids the signed blockage and P follows pulse parity. Both require a correct first delivery from memory. Forks with frozen = 1 suppress mutation. Each checkpoint row refers to the final training winner's direct ancestry. Generation one holds copies of the entry founder. Cells 0–5 cross cue lengths 1, 4, 5 with blank waits 0, 3 in length-major order. Each cell scores 32 whole episodes. The clamp suppresses the trace at evaluation only.
+
+## E2B-030 · task diversity and precision at fixed work
+
+[Protocol](docs/e2b-030.md) · [Report](reports/e2b-030.md) · [Paired outcomes](reports/e2b-030-pairs.csv) · [Variance and covariance](reports/e2b-030-moments.csv) · [Panel projections](reports/e2b-030-panels.csv) · [Decision](reports/e2b-030-decision.csv)
+
+This retrospective analysis uses the published E2B-029 records. It requires Python only. Run the independent check directly with `python3 e2b_recount_030.py reports` or reproduce the tables in a fresh directory.
+
+```sh
+python3 e2b_precision.py runs/precision-reproduction
+python3 e2b_recount_030.py runs/precision-reproduction
+for name in pairs moments panels decision; do
+  cmp reports/e2b-030-$name.csv runs/precision-reproduction/$name.csv || exit 1
+done
+```
+
+Each pair contains the late C minus B retained outcome on V and P for one seed. Both projections retain that pair. Shared and independent refer to the assumed covariance of pairs involving new tasks. Widths are fractions of the scheduled panel. Multiply by 100 for percentage points.
