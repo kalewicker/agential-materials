@@ -8,6 +8,7 @@ from itertools import product
 from math import isqrt
 from pathlib import Path
 
+from e7_load import LOADS
 from e7_protection import (BITS, MAPS, RECORD, ZERO, books, csv_output, digest,
                            direction, dot, independent, interval, passage, recount, require)
 
@@ -193,6 +194,10 @@ def batch(job):
     return groups,windows,parts,erasures,paired,[decision],hashes
 
 
+def work_per_history():
+    return sum(8+25*t+8+71+9+16*(t+1) for t in range(16))+sum(16*k+9 for k in LOADS)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination',type=Path)
@@ -206,7 +211,7 @@ def main():
         results = list(pool.map(batch,jobs))
     for i,name in enumerate(('groups','intervals','overlap','losses','pairs','decision')):
         csv_output(dst/(name+'.csv'),[row for result in results for row in result[i]])
-    per = sum(8+25*t+8+71+9+16*(t+1) for t in range(16))+sum(16*k+9 for k in LOADS)
+    per = work_per_history()
     require(per==7388 and len(results)==4,'work')
     ledger = dict(histories=12*MAPS,units_per_history=per,work=12*MAPS*per,
                   advance=all(result[5][0]['qualifies'] for result in results),

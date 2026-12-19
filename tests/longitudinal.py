@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from e7_longitudinal import (exact_sign, ideal, certified, gate, MAPS, independent, direction,
+from e7_longitudinal import (work_per_history, exact_sign, ideal, certified, gate, MAPS, independent, direction,
                               dot, require, passage, recount, ROOTS, Q)
 
 require(exact_sign([0]*8)==0 and exact_sign([2,-1])==1 and exact_sign([-3,0,0,0,1])==-1,'signs')
@@ -27,3 +27,5 @@ except ValueError:
     pass
 else:
     raise AssertionError('corrupt checkpoint accepted')
+
+require(work_per_history()==7388,'work ledger')
