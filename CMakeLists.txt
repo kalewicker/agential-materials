@@ -153,3 +153,7 @@ if(BUILD_TESTING)
   add_test(NAME precision COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/precision.py)
 endif()
+add_executable(am_experience src/experience.cpp)
+if(BUILD_TESTING)
+  add_test(NAME experience COMMAND am_experience fixture)
+endif()
