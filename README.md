@@ -4,6 +4,8 @@
 
 [E2B-030](reports/e2b-030.md) found that neither modeled expansion of the task panel met the precision target at fixed work. Confirmation of the fading trace is paused. See the [E2B-029 acquisition pilot](reports/e2b-029.md) and [progress review through E2B-028](reports/progress-through-e2b-028.md) for the underlying experiments.
 
+[E7-001](reports/e7-001.md) checks experience dependence using hand-built recurrent and plastic controllers. Both produced identical actions at matched update gains.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -514,3 +516,16 @@ done
 ```
 
 Each pair contains the late C minus B retained outcome on V and P for one seed. Both projections retain that pair. Shared and independent refer to the assumed covariance of pairs involving new tasks. Widths are fractions of the scheduled panel. Multiply by 100 for percentage points.
+
+## E7-001 · engineered experience controls
+
+[Protocol](docs/e7-001.md) · [Report](reports/e7-001.md) · [Scores](reports/e7-001-groups.csv) · [Ledger](reports/e7-001-manifest.json)
+
+Build and test first. Run the fixed engineering census into a fresh directory.
+
+```sh
+python3 e7_experience.py runs/experience-reproduction
+cmp reports/e7-001-groups.csv runs/experience-reproduction/groups.csv
+```
+
+L0 stores an association as recurrent activity. L2 stores it as a local weight. The suffix gives the update gain. Reversal changes the map between rounds. Opposite is a control that inverts the entire history while retaining the original test target. The irrelevant condition averages all four maps equally. These are hand-built fixtures.
