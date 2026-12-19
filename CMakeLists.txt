@@ -179,3 +179,7 @@ if(BUILD_TESTING)
   add_test(NAME load_audit COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/load_audit.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME protection COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/protection.py)
+endif()
