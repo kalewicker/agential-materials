@@ -26,6 +26,8 @@
 
 [E7-011](reports/e7-011.md) improved continuous recall by 0.13–0.32 answers over D. Prediction preservation also blocked recoveries and missed every interval survival gate.
 
+[E7-012](reports/e7-012.md) found 58.9–63.1% of margin-control first losses unavoidable along the current correction segment on frozen D states.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -712,3 +714,20 @@ cmp reports/e7-011-manifest.json runs/correction-reproduction/manifest.json
 ```
 
 The local checkpoint files use the E7-009 mask format. In the events table D, half and P count selected proposals. The last four columns compare each rule with M's proposal on that rule's own states. In the paired table fit and partial refer to the E7-010 perfect-fit and remaining maps.
+
+## E7-012 · frozen-state correction segments
+
+[Protocol](docs/e7-012.md) · [Report](reports/e7-012.md) · [Counts](reports/e7-012-counts.csv) · [Decision and hashes](reports/e7-012-decision.json)
+
+Check published totals with `python3 e7_verify_012.py`. To reproduce and recount all masks use a new directory.
+
+```sh
+python3 e7_verify_010.py
+mkdir -p runs
+python3 e7_segment.py runs/segment-reproduction
+python3 e7_verify_012.py runs/segment-reproduction
+cmp reports/e7-012-counts.csv runs/segment-reproduction/counts.csv
+cmp reports/e7-012-decision.json runs/segment-reproduction/decision.json
+```
+
+Each local stream trace contains depth-first nonempty prefixes in little-endian format `<B7HBB`. Fields are depth, stream-order label bits, sustained risk mask, D/M/R/grid/segment loss masks, number of distinct eligible sign patterns and D margin failure flag. D checkpoint files retain the E7-009 format. Counts weight prefixes by completions. The grid is the best eligible E7-011 proposal. R_saved counts R losses preventable on the continuous segment.

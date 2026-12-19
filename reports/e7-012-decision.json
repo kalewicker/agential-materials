@@ -1,0 +1,13 @@
+{
+  "priority": "direction",
+  "hashes": {
+    "1-listed-D.bin": "abd0610e8448c72076d2cf6dab100a6f5f34adbfdbe7ee79f4ee04ea2b53ec8b",
+    "1-listed.bin": "3055ddb056777c3171ca6e04dbb1d3960520d8389376c9ee2213cd2b1cc8186e",
+    "1-reverse-D.bin": "24740052e5491ce4e2eadc3a2855f78dc0b81886dd3095cce0ba96e8f7f39c64",
+    "1-reverse.bin": "89fba6d8ed02b4dd93c8921b453fa4aed6cc969db65a5bc8f03a72e5c2082c9a",
+    "2-listed-D.bin": "04e635f2a245a7f2faa163fa12027e8c267d8adc735b53e801d790cf0ada4ab9",
+    "2-listed.bin": "2ccf419fa8ef772ceb25e9e4a8800da23c6ab4c5bbb5104d1fb8d09a4be4e143",
+    "2-reverse-D.bin": "d36b9465f3a09705616daf41e182f38199e9b80b282a0e7e430b1f360187802e",
+    "2-reverse.bin": "34880710800924fe20767a1e576eddf3b680181c0a552e4536d95a7cf5730f29"
+  }
+}
