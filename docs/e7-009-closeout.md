@@ -1,0 +1,5 @@
+# E7-009 · Completing the ledger from preserved files
+
+The original command at `f57bff8` exited after writing all seven CSVs and twelve checkpoint masks. The last accounting expression referenced LOADS without importing it, causing a NameError at line 209 before the manifest could be written. No registered assertion reported a mismatch. The run directory remains unchanged. The [original hashes](../reports/e7-009-original.sha256) were recorded before examining the outcomes.
+
+Complete the pending work audit using only the saved files. No outcome-dependent retry or new history. Verify the hashes and fixed denominators, independently unpack all checkpoint masks, recompute paired totals, partitions, interval gates and final decisions, and derive the work ledger from the registered loads. Preserve the exception here. Publish the missing manifest separately only after these checks pass. Withhold interpretation if any integrity check fails. Fix the import for future reproduction and exercise the ledger in preflight.
