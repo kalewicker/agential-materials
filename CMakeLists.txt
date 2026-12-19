@@ -191,3 +191,7 @@ if(BUILD_TESTING)
   add_test(NAME longitudinal COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/longitudinal.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME capacity COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/capacity.py)
+endif()
