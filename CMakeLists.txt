@@ -173,3 +173,9 @@ if(BUILD_TESTING)
   add_test(NAME organization COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/organization.py)
 endif()
+add_executable(am_load src/load.cpp)
+if(BUILD_TESTING)
+  add_test(NAME load_controls COMMAND am_load fixture)
+  add_test(NAME load_audit COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/load_audit.py)
+endif()
