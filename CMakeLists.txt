@@ -157,3 +157,7 @@ add_executable(am_experience src/experience.cpp)
 if(BUILD_TESTING)
   add_test(NAME experience COMMAND am_experience fixture)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME interference COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/interference.py)
+endif()
