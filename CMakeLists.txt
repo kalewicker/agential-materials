@@ -165,3 +165,7 @@ if(BUILD_TESTING)
   add_test(NAME partial COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/partial.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME margins COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/margins.py)
+endif()
