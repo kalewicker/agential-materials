@@ -1,0 +1,9 @@
+geometry,overlap,n,convention,pp,pf,fp,ff,margin,shift,interaction
+dense,all,3072,original,912,1440,0,192,1080.0,-360.0,-336
+dense,all,3072,strict,912,1440,0,192,1080.0,-360.0,-336
+ring,0,1536,original,0,0,0,0,0.0,0.0,0
+ring,0,1536,strict,0,0,0,0,0.0,0.0,0
+ring,1,1536,original,464,528,0,170,411.0,-117.0,106
+ring,1,1536,strict,464,496,0,160,400.0,-96.0,128
+ring,all,3072,original,464,528,0,170,411.0,-117.0,106
+ring,all,3072,strict,464,496,0,160,400.0,-96.0,128

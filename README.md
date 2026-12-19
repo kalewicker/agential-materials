@@ -10,6 +10,8 @@
 
 [E7-003](reports/e7-003.md) found that partial correction preserved more unchanged answers but failed the safeguard for retaining the newly reversed answer after further learning.
 
+[E7-004](reports/e7-004.md) traced the extra reversal losses under partial correction primarily to weaker starting margins.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -565,3 +567,18 @@ cmp reports/e7-003-manifest.json runs/partial-reproduction/manifest.json
 ```
 
 Reverse switches A at tick five. Load presents E at tick six. In the groups table, four, five and six count all A–D correct at the named tick. Joint requires all three checkpoints. Corrected counts A correct at five and six. Preserved requires B–D correct at all three. New_e is accuracy on E as a count, including chance checks on blank histories. Joint_e adds E to joint. Lost counts joint successes on the blank schedule that fail after E. The decision table contains differences in proportions, with partial minus full for each safeguard.
+
+## E7-004 · separating memory strength from interference
+
+[Protocol](docs/e7-004.md) · [Report](reports/e7-004.md) · [Margins and shifts](reports/e7-004-summary.csv) · [Crossed loss counts](reports/e7-004-contrasts.csv) · [Joint distribution](reports/e7-004-distribution.csv)
+
+Use the original local E7-003 archive or its deterministic reproduction above. The analysis verifies the raw hash and published E7-003 results. Use a fresh destination.
+
+```sh
+python3 e7_margins.py runs/margins-reproduction --source runs/partial-reproduction/scores.txt
+for name in summary contrasts distribution; do
+  cmp reports/e7-004-$name.csv runs/margins-reproduction/$name.csv || exit 1
+done
+```
+
+The distribution uses 4,096 units per score point. Overlap 1 denotes a cue inner product of 1/2. The ring summary includes the complete panel and two subsets. In the crossed counts the first letter selects the starting margin and the second selects the shift caused by E. The letters p and f mean partial and full correction. Each schedule counts once across the matched implementations.
