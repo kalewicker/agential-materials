@@ -1,0 +1,67 @@
+{
+  "priority": "longitudinal",
+  "streams": [
+    {
+      "book": 1,
+      "order": "listed",
+      "C": 271656,
+      "U": 269732,
+      "A": 118116,
+      "O": 97190,
+      "A_equal": 217140,
+      "O_equal": 207116,
+      "errors_C": 1415874,
+      "errors_U": 1415102,
+      "errors_A": 1318092
+    },
+    {
+      "book": 1,
+      "order": "reverse",
+      "C": 281402,
+      "U": 220620,
+      "A": 108288,
+      "O": 85070,
+      "A_equal": 235650,
+      "O_equal": 223836,
+      "errors_C": 1791550,
+      "errors_U": 1715760,
+      "errors_A": 1665826
+    },
+    {
+      "book": 2,
+      "order": "listed",
+      "C": 263608,
+      "U": 230518,
+      "A": 118492,
+      "O": 95316,
+      "A_equal": 215184,
+      "O_equal": 205808,
+      "errors_C": 1577724,
+      "errors_U": 1544128,
+      "errors_A": 1483794
+    },
+    {
+      "book": 2,
+      "order": "reverse",
+      "C": 277680,
+      "U": 225498,
+      "A": 109100,
+      "O": 84328,
+      "A_equal": 218626,
+      "O_equal": 210606,
+      "errors_C": 1802084,
+      "errors_U": 1717836,
+      "errors_A": 1668310
+    }
+  ],
+  "hashes": {
+    "1-listed.bin": "b2af9fad6cd2874ee213771cc2c7e08bf4f126bb6f27b7ad06361e1fc3833bdd",
+    "1-listed-D.bin": "abd0610e8448c72076d2cf6dab100a6f5f34adbfdbe7ee79f4ee04ea2b53ec8b",
+    "1-reverse.bin": "02cefc1b53cac5dfc290a34e6be3626a717146ed43b108c81218fed7fb3e4d81",
+    "1-reverse-D.bin": "24740052e5491ce4e2eadc3a2855f78dc0b81886dd3095cce0ba96e8f7f39c64",
+    "2-listed.bin": "b4e3348ed22a2bbd125ecdf13bd752b48f3dce3d35fc7495521e2dc0c5f2929d",
+    "2-listed-D.bin": "04e635f2a245a7f2faa163fa12027e8c267d8adc735b53e801d790cf0ada4ab9",
+    "2-reverse.bin": "992e494f6884aef4f752f70c327af420c055313451d8abf5f53d888cad8f96f2",
+    "2-reverse-D.bin": "d36b9465f3a09705616daf41e182f38199e9b80b282a0e7e430b1f360187802e"
+  }
+}

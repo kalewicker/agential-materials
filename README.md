@@ -28,6 +28,8 @@
 
 [E7-012](reports/e7-012.md) found 58.9–63.1% of margin-control first losses unavoidable along the current correction segment on frozen D states.
 
+[E7-013](reports/e7-013.md) passed the frozen-state comparison. Adaptive direction selection removed 55–62% of closest-cue first losses. Longitudinal performance remains open.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -731,3 +733,18 @@ cmp reports/e7-012-decision.json runs/segment-reproduction/decision.json
 ```
 
 Each local stream trace contains depth-first nonempty prefixes in little-endian format `<B7HBB`. Fields are depth, stream-order label bits, sustained risk mask, D/M/R/grid/segment loss masks, number of distinct eligible sign patterns and D margin failure flag. D checkpoint files retain the E7-009 format. Counts weight prefixes by completions. The grid is the best eligible E7-011 proposal. R_saved counts R losses preventable on the continuous segment.
+
+## E7-013 · adaptive direction selection
+
+[Protocol](docs/e7-013.md) · [Report](reports/e7-013.md) · [Counts](reports/e7-013-counts.csv) · [Decision and hashes](reports/e7-013-decision.json)
+
+Check the published results with `python3 e7_verify_013.py`. For full reproduction use the E7-012 reproduction directory above.
+
+```sh
+python3 e7_directions.py runs/directions-reproduction --source runs/segment-reproduction
+python3 e7_verify_013.py runs/directions-reproduction
+cmp reports/e7-013-counts.csv runs/directions-reproduction/counts.csv
+cmp reports/e7-013-decision.json runs/directions-reproduction/decision.json
+```
+
+Local traces store nonempty prefixes in depth-first order. Each little-endian header `<BHHHd6B` gives depth k, label bits, sustained risk mask, wrong mask, descriptive floating-point margin deficit and six chosen direction IDs in C, U, A, O, A_equal, O_equal order. The next k unsigned 16-bit masks give prediction flips for U followed by projections protecting earlier cues in order. ID zero denotes U. All selection and decision comparisons use integers.
