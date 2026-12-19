@@ -207,3 +207,7 @@ if(BUILD_TESTING)
   add_test(NAME directions COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/directions.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME adaptive COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/adaptive.py)
+endif()
