@@ -12,6 +12,8 @@
 
 [E7-004](reports/e7-004.md) traced the extra reversal losses under partial correction primarily to weaker starting margins.
 
+[E7-005](reports/e7-005.md) moved five overlaps between cues while keeping their strength fixed. The clustered layout missed the registered improvement threshold.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -582,3 +584,19 @@ done
 ```
 
 The distribution uses 4,096 units per score point. Overlap 1 denotes a cue inner product of 1/2. The ring summary includes the complete panel and two subsets. In the crossed counts the first letter selects the starting margin and the second selects the shift caused by E. The letters p and f mean partial and full correction. Each schedule counts once across the matched implementations.
+
+## E7-005 · geometry of shared memory
+
+[Protocol](docs/e7-005.md) · [Report](reports/e7-005.md) · [Groups](reports/e7-005-groups.csv) · [A by neighbor count](reports/e7-005-degree.csv) · [Paired decision](reports/e7-005-decision.csv) · [Ledger](reports/e7-005-manifest.json)
+
+Run the Python census with a fresh destination. The local primary.csv holds all 13 intact scores per code for each matched full-correction reversal schedule with E present. The file's SHA-256 is in the published ledger.
+
+```sh
+python3 e7_organization.py runs/organization-reproduction
+for name in groups degree decision; do
+  cmp reports/e7-005-$name.csv runs/organization-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-005-manifest.json runs/organization-reproduction/manifest.json
+```
+
+The groups table follows E7-003 with all five choices of A's row. It counts matched L0 and L2 once. Divide margin_units by n × 4096 to recover the mean signed A score at tick five. Erased counts A correct at five and wrong at six. The kept columns require passage at all three checkpoints. The degree table restricts to full correction with reversal and E present. In the decision table each outcome difference is clustered minus ring in counts.
