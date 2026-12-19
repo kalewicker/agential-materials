@@ -199,3 +199,7 @@ if(BUILD_TESTING)
   add_test(NAME correction COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/correction.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME segment COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/segment.py)
+endif()
