@@ -1,0 +1,4 @@
+rule,interleaved_better,blocked_better,tied,mean_difference
+additive,7569,18369,39598,-0.2265625
+partial,18949,20483,26104,-0.0038909912109375
+full,24156,15483,25897,0.209991455078125

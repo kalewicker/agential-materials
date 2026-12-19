@@ -14,6 +14,8 @@
 
 [E7-005](reports/e7-005.md) moved five overlaps between cues while keeping their strength fixed. The clustered layout missed the registered improvement threshold.
 
+[E7-006](reports/e7-006.md) tested 4 to 16 associations in eight dimensions. Continuous recall grew beyond eight, but every primary interval missed the earlier-answer retention requirement.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -600,3 +602,18 @@ cmp reports/e7-005-manifest.json runs/organization-reproduction/manifest.json
 ```
 
 The groups table follows E7-003 with all five choices of A's row. It counts matched L0 and L2 once. Divide margin_units by n × 4096 to recover the mean signed A score at tick five. Erased counts A correct at five and wrong at six. The kept columns require passage at all three checkpoints. The degree table restricts to full correction with reversal and E present. In the decision table each outcome difference is clustered minus ring in counts.
+
+## E7-006 · continuous recall across eight dimensions
+
+[Protocol](docs/e7-006.md) · [Report](reports/e7-006.md) · [Checkpoints](reports/e7-006-groups.csv) · [Intervals](reports/e7-006-intervals.csv) · [Same-map comparison](reports/e7-006-orders.csv) · [Ledger](reports/e7-006-manifest.json)
+
+Build and test first. Reproduce in a fresh directory.
+
+```sh
+python3 e7_load.py runs/load-reproduction
+for name in groups intervals orders; do
+  cmp reports/e7-006-$name.csv runs/load-reproduction/$name.csv || exit 1
+done
+```
+
+Each checkpoint covers 65,536 complete maps with identical prefixes equally weighted. Sustained counts only answers correct after every write from introduction onward. Final includes recovered answers. Immediate counts the first probe of each association, summed through that checkpoint. First_four counts continuously correct answers among the first four positions. Each interval partitions the current sustained total into survivors from the previous checkpoint and additions from the four newest associations. Qualifies applies the gain and retention thresholds to that row. Only full correction determines the decision.
