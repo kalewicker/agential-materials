@@ -1,0 +1,9 @@
+{
+  "priority": "online acquisition",
+  "hashes": {
+    "book1.bin": "9294d5d6f6f2c71adf6414ce250620f570d0cfa069294ddcc78312f3beabee40",
+    "book2.bin": "33f9d9d5482c223b68adfed171a6ffb406b7eafe986dba5002f4b42739633cbf",
+    "weights1.txt": "dd740138607605aa2101064cc4fadc5391a98469d78f956dfd675fee49b180d5",
+    "weights2.txt": "b3be25e1e48f291fdd82fbb77e569de7da3aaa4a0cc7ad4d5a751ca6c19e24d3"
+  }
+}

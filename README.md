@@ -22,6 +22,8 @@
 
 [E7-009](reports/e7-009.md) found that fixed-length protection improved continuous recall on all four streams but missed the registered gain and retention requirements.
 
+[E7-010](reports/e7-010.md) computed the exact offline ceiling for both E7-009 cue sets. Additional online errors exceeded unavoidable readout errors in all four directional streams.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -672,3 +674,21 @@ python3 e7_recount_009.py runs/longitudinal-reproduction
 F uses full correction. D redirects the step while keeping its length. P redirects and rescales to learn the incoming answer exactly. Each rule writes to its own memory throughout. The checkpoint and interval columns follow E7-006. Overlap is absolute and includes the first write at zero. Exact prefixes counts the distinct D prefixes requiring the radical sign check. Paired differences and wins use D as the reference against the named comparator, with a positive gain favoring D.
 
 The original E7-009 runner stopped during ledger generation after writing the results. The [closeout record](docs/e7-009-closeout.md) describes the independent verification. To check a run directory against the original pinned artifacts, use `python3 e7_recount_009.py runs/longitudinal-reproduction`.
+
+## E7-010 · exact offline readout capacity
+
+[Protocol](docs/e7-010.md) · [Report](reports/e7-010.md) · [Capacity](reports/e7-010-capacity.csv) · [Score distribution](reports/e7-010-distribution.csv) · [Online comparison](reports/e7-010-comparison.csv) · [Decision and hashes](reports/e7-010-decision.json)
+
+Verify both static certificates using Python alone with `python3 e7_verify_010.py`. In [book 1](reports/e7-010-patterns1.hex) and [book 2](reports/e7-010-patterns2.hex), bit i of byte j (least significant first) indicates whether the readout can produce physical label pattern 8j+i. Each label bit selects the sign of the corresponding cue. The verifier reconstructs integer witnesses and independently minimizes the error count one bit at a time.
+
+For the full matched analysis use the E7-009 reproduction above as input.
+
+```sh
+python3 e7_capacity.py runs/capacity-reproduction --source runs/longitudinal-reproduction
+for name in capacity distribution comparison; do
+  cmp reports/e7-010-$name.csv runs/capacity-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-010-decision.json runs/capacity-reproduction/decision.json
+```
+
+Local weights files contain a decimal pattern followed by eight signed weights. Entry m in each local book file is the optimal feasible pattern for map m, stored as a little-endian unsigned 16-bit integer. The comparison partitions all maps by whether a perfect solution exists. Interrupted counts answers currently correct that failed at least one earlier probe.
