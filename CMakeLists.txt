@@ -183,3 +183,7 @@ if(BUILD_TESTING)
   add_test(NAME protection COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/protection.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME redirect COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/redirect.py)
+endif()
