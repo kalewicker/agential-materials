@@ -8,6 +8,8 @@
 
 [E7-002](reports/e7-002.md) tests interference in shared memory. Correcting a prediction improved reversal accuracy while reducing retention of an unchanged association.
 
+[E7-003](reports/e7-003.md) found that partial correction preserved more unchanged answers but failed the safeguard for retaining the newly reversed answer after further learning.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -547,3 +549,19 @@ cmp reports/e7-002-manifest.json runs/interference-reproduction/manifest.json
 ```
 
 Load 1 inserts associations C and D in place of two blank ticks. Reverse 1 switches A at tick five. Each endpoint row counts 384 informative schedules. The columns ab4 and ab5 require both A and B correct at that tick. The column lost_b counts B correct at tick two and wrong at tick five. The all5 column requires all four correct and applies only with load. Contrast values are fractions. Inverted histories change the outcomes during exposure and leave test targets unchanged.
+
+## E7-003 · partial correction after a fifth association
+
+[Protocol](docs/e7-003.md) · [Report](reports/e7-003.md) · [Outcomes](reports/e7-003-groups.csv) · [Decision](reports/e7-003-decision.csv) · [Ledger](reports/e7-003-manifest.json)
+
+Run the fixed Python census and independent overlap replay in a fresh directory.
+
+```sh
+python3 e7_partial.py runs/partial-reproduction
+for name in groups decision; do
+  cmp reports/e7-003-$name.csv runs/partial-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-003-manifest.json runs/partial-reproduction/manifest.json
+```
+
+Reverse switches A at tick five. Load presents E at tick six. In the groups table, four, five and six count all A–D correct at the named tick. Joint requires all three checkpoints. Corrected counts A correct at five and six. Preserved requires B–D correct at all three. New_e is accuracy on E as a count, including chance checks on blank histories. Joint_e adds E to joint. Lost counts joint successes on the blank schedule that fail after E. The decision table contains differences in proportions, with partial minus full for each safeguard.
