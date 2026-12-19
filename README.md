@@ -30,6 +30,8 @@
 
 [E7-013](reports/e7-013.md) passed the frozen-state comparison. Adaptive direction selection removed 55–62% of closest-cue first losses. Longitudinal performance remains open.
 
+[E7-014](reports/e7-014.md) found that adaptive direction selection improved continuous and final recall on its own trajectories. All eight interval survival checks failed.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -748,3 +750,20 @@ cmp reports/e7-013-decision.json runs/directions-reproduction/decision.json
 ```
 
 Local traces store nonempty prefixes in depth-first order. Each little-endian header `<BHHHd6B` gives depth k, label bits, sustained risk mask, wrong mask, descriptive floating-point margin deficit and six chosen direction IDs in C, U, A, O, A_equal, O_equal order. The next k unsigned 16-bit masks give prediction flips for U followed by projections protecting earlier cues in order. ID zero denotes U. All selection and decision comparisons use integers.
+
+## E7-014 · longitudinal adaptive direction
+
+[Protocol](docs/e7-014.md) · [Report](reports/e7-014.md) · [Checkpoints](reports/e7-014-groups.csv) · [Intervals](reports/e7-014-intervals.csv) · [Transitions and work](reports/e7-014-events.csv) · [Pairs](reports/e7-014-pairs.csv) · [Decisions](reports/e7-014-decision.csv) · [Hashes](reports/e7-014-manifest.json)
+
+Check public totals with `python3 e7_verify_014.py`. For a full run use the E7-013 reproduction above.
+
+```sh
+python3 e7_adaptive.py runs/adaptive-reproduction --source runs/directions-reproduction
+python3 e7_verify_014.py runs/adaptive-reproduction
+for name in groups intervals events pairs decision; do
+  cmp reports/e7-014-$name.csv runs/adaptive-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-014-manifest.json runs/adaptive-reproduction/manifest.json
+```
+
+Each local trace contains depth-first nonempty prefixes. Little-endian records `<BBHHd` contain incoming pre-write sign bit, chosen direction ID (zero for unprojected), post-write correct mask, sustained mask and squared movement. The checkpoint files use the E7-009 format. Events through moves are counts over all maps, mean_squared is per write and the remaining work columns are per history.
