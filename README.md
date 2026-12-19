@@ -24,6 +24,8 @@
 
 [E7-010](reports/e7-010.md) computed the exact offline ceiling for both E7-009 cue sets. Additional online errors exceeded unavoidable readout errors in all four directional streams.
 
+[E7-011](reports/e7-011.md) improved continuous recall by 0.13–0.32 answers over D. Prediction preservation also blocked recoveries and missed every interval survival gate.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -692,3 +694,21 @@ cmp reports/e7-010-decision.json runs/capacity-reproduction/decision.json
 ```
 
 Local weights files contain a decimal pattern followed by eight signed weights. Entry m in each local book file is the optimal feasible pattern for map m, stored as a little-endian unsigned 16-bit integer. The comparison partitions all maps by whether a perfect solution exists. Interrupted counts answers currently correct that failed at least one earlier probe.
+
+## E7-011 · bounded online correction
+
+[Protocol](docs/e7-011.md) · [Report](reports/e7-011.md) · [Checkpoints](reports/e7-011-groups.csv) · [Intervals](reports/e7-011-intervals.csv) · [Transitions](reports/e7-011-events.csv) · [Paired subsets](reports/e7-011-pairs.csv) · [Decisions](reports/e7-011-decision.csv) · [Hashes](reports/e7-011-manifest.json)
+
+Run the public summary checks with `python3 e7_verify_011.py`. For a full reproduction from the repository root use a fresh destination under runs.
+
+```sh
+python3 e7_verify_010.py
+mkdir -p runs
+python3 e7_correction.py runs/correction-reproduction
+for name in groups intervals events pairs decision; do
+  cmp reports/e7-011-$name.csv runs/correction-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-011-manifest.json runs/correction-reproduction/manifest.json
+```
+
+The local checkpoint files use the E7-009 mask format. In the events table D, half and P count selected proposals. The last four columns compare each rule with M's proposal on that rule's own states. In the paired table fit and partial refer to the E7-010 perfect-fit and remaining maps.

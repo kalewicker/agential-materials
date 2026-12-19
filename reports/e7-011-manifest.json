@@ -1,0 +1,20 @@
+{
+  "histories": 786432,
+  "units_per_history": 23772,
+  "work": 18695061504,
+  "advance": false,
+  "hashes": {
+    "1-listed-D.bin": "abd0610e8448c72076d2cf6dab100a6f5f34adbfdbe7ee79f4ee04ea2b53ec8b",
+    "1-listed-M.bin": "261a87ade8cc2254e1dc715f79d36363cfdf36d8cba54853f1d78ac39bc3e19d",
+    "1-listed-R.bin": "96fdbc92a134b857b1886001bc1d82fa3eefc164645b73454e35fb9cfc2f99f1",
+    "1-reverse-D.bin": "24740052e5491ce4e2eadc3a2855f78dc0b81886dd3095cce0ba96e8f7f39c64",
+    "1-reverse-M.bin": "6663143131bf768de1cfdc725a0f687e4813d9cc6091bda9920fbb8a77929970",
+    "1-reverse-R.bin": "2d54c6696f9fda931d5a5958ad69a6812620f3fa4fdac8eac554f4b17afd068d",
+    "2-listed-D.bin": "04e635f2a245a7f2faa163fa12027e8c267d8adc735b53e801d790cf0ada4ab9",
+    "2-listed-M.bin": "b6acedb086841fcde65be308a33db781cbe7d9f4c9e399abef96cd21f332b6be",
+    "2-listed-R.bin": "290f9ca4771feb31c4730220aadae7d9d26f879afeed6ef476c2eeb55b11f42f",
+    "2-reverse-D.bin": "d36b9465f3a09705616daf41e182f38199e9b80b282a0e7e430b1f360187802e",
+    "2-reverse-M.bin": "b3766590bdf60ca4144c1c0c88d873692893d1df9b145f07027ae0fc51e6707f",
+    "2-reverse-R.bin": "fab6b26535674283cd68f22ec346d359bcd971c61cb6365b7945078e23a34f39"
+  }
+}
