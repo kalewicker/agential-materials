@@ -161,3 +161,7 @@ if(BUILD_TESTING)
   add_test(NAME interference COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/interference.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME partial COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/partial.py)
+endif()
