@@ -18,6 +18,8 @@
 
 [E7-007](reports/e7-007.md) protected the most similar prior cue during each write. Losses on other associations outweighed that protection in both orders of both cue sets.
 
+[E7-008](reports/e7-008.md) isolated the cost of rescaling a redirected update. Keeping the original step length reduced immediate forgetting but introduced errors on incoming answers.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -635,3 +637,18 @@ cmp reports/e7-007-manifest.json runs/protection-reproduction/manifest.json
 ```
 
 Divide the coordinates in the cue table by two for unit vectors. Selected ticks are one-based with zero for no previous cue. The checkpoint and interval columns follow E7-006. The losses table counts earlier answers still continuously correct before each write and first losses on that write. Better and worse compare the protected count with the full count on the same outcome map at load 16. The manifest hashes local checkpoint masks in depth-first order.
+
+## E7-008 · direction and write strength
+
+[Protocol](docs/e7-008.md) · [Report](reports/e7-008.md) · [Matched writes](reports/e7-008-matched.csv) · [By overlap](reports/e7-008-overlap.csv) · [History accounting](reports/e7-008-history.csv) · [Decision](reports/e7-008-decision.csv)
+
+Reproduce the Python diagnostic in a fresh directory. The runner reconstructs E7-007 from the pinned records and verifies all eight checkpoint hashes. No local E7-007 run is required.
+
+```sh
+python3 e7_redirect.py runs/redirect-reproduction
+for name in matched overlap history decision; do
+  cmp reports/e7-008-$name.csv runs/redirect-reproduction/$name.csv || exit 1
+done
+```
+
+Source identifies the rule that produced the pre-write state. F is full correction, D redirects without changing step length and P also rescales for exact learning. Others counts first failures outside the selected cue. Total includes the selected cue. Current counts losses among all currently correct nonselected cues, including recovered answers. Errors counts wrong incoming answers. F and P have unit incoming signed margin throughout. Direction and rescale columns give D minus F and P minus D. Caused and avoided counts compare the same earlier answer on the same write. Overlap is absolute.
