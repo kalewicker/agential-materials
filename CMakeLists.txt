@@ -203,3 +203,7 @@ if(BUILD_TESTING)
   add_test(NAME segment COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/segment.py)
 endif()
+if(BUILD_TESTING)
+  add_test(NAME directions COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/directions.py)
+endif()
