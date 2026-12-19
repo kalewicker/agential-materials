@@ -20,6 +20,8 @@
 
 [E7-008](reports/e7-008.md) isolated the cost of rescaling a redirected update. Keeping the original step length reduced immediate forgetting but introduced errors on incoming answers.
 
+[E7-009](reports/e7-009.md) found that fixed-length protection improved continuous recall on all four streams but missed the registered gain and retention requirements.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -652,3 +654,21 @@ done
 ```
 
 Source identifies the rule that produced the pre-write state. F is full correction, D redirects without changing step length and P also rescales for exact learning. Others counts first failures outside the selected cue. Total includes the selected cue. Current counts losses among all currently correct nonselected cues, including recovered answers. Errors counts wrong incoming answers. F and P have unit incoming signed margin throughout. Direction and rescale columns give D minus F and P minus D. Caused and avoided counts compare the same earlier answer on the same write. Overlap is absolute.
+
+## E7-009 · learning through complete directional histories
+
+[Protocol](docs/e7-009.md) · [Report](reports/e7-009.md) · [Cues](reports/e7-009-cues.csv) · [Checkpoints](reports/e7-009-groups.csv) · [Intervals](reports/e7-009-intervals.csv) · [Overlap](reports/e7-009-overlap.csv) · [Losses](reports/e7-009-losses.csv) · [Paired maps](reports/e7-009-pairs.csv) · [Decision](reports/e7-009-decision.csv) · [Ledger](reports/e7-009-manifest.json)
+
+Run the Python census in a fresh directory.
+
+```sh
+python3 e7_longitudinal.py runs/longitudinal-reproduction
+for name in cues groups intervals overlap losses pairs decision; do
+  cmp reports/e7-009-$name.csv runs/longitudinal-reproduction/$name.csv || exit 1
+done
+python3 e7_recount_009.py runs/longitudinal-reproduction
+```
+
+F uses full correction. D redirects the step while keeping its length. P redirects and rescales to learn the incoming answer exactly. Each rule writes to its own memory throughout. The checkpoint and interval columns follow E7-006. Overlap is absolute and includes the first write at zero. Exact prefixes counts the distinct D prefixes requiring the radical sign check. Paired differences and wins use D as the reference against the named comparator, with a positive gain favoring D.
+
+The original E7-009 runner stopped during ledger generation after writing the results. The [closeout record](docs/e7-009-closeout.md) describes the independent verification. To check a run directory against the original pinned artifacts, use `python3 e7_recount_009.py runs/longitudinal-reproduction`.
