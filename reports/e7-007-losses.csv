@@ -1,0 +1,9 @@
+book,order,rule,selected_at_risk,others_at_risk,selected_lost,others_lost
+1,listed,full,773208,4769864,153634,359498
+1,listed,protected,778432,4872260,0,583832
+1,reverse,full,656096,4427200,188346,301602
+1,reverse,protected,695096,4572020,0,522192
+2,listed,full,789324,4790268,141444,362158
+2,listed,protected,796892,4771884,0,520722
+2,reverse,full,625984,4443084,140998,345636
+2,reverse,protected,700236,4611532,0,532920

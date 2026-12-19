@@ -16,6 +16,8 @@
 
 [E7-006](reports/e7-006.md) tested 4 to 16 associations in eight dimensions. Continuous recall grew beyond eight, but every primary interval missed the earlier-answer retention requirement.
 
+[E7-007](reports/e7-007.md) protected the most similar prior cue during each write. Losses on other associations outweighed that protection in both orders of both cue sets.
+
 ## Run the fixtures
 
 Use CMake 3.24 or later, a C++20 compiler and Python 3.9 or later. Run from this directory.
@@ -617,3 +619,19 @@ done
 ```
 
 Each checkpoint covers 65,536 complete maps with identical prefixes equally weighted. Sustained counts only answers correct after every write from introduction onward. Final includes recovered answers. Immediate counts the first probe of each association, summed through that checkpoint. First_four counts continuously correct answers among the first four positions. Each interval partitions the current sustained total into survivors from the previous checkpoint and additions from the four newest associations. Qualifies applies the gain and retention thresholds to that row. Only full correction determines the decision.
+
+## E7-007 · protecting a prior cue during learning
+
+[Protocol](docs/e7-007.md) · [Report](reports/e7-007.md) · [Cues](reports/e7-007-cues.csv) · [Selected cues](reports/e7-007-selection.csv) · [Checkpoints](reports/e7-007-groups.csv) · [Intervals](reports/e7-007-intervals.csv) · [Erasures](reports/e7-007-losses.csv) · [Decision](reports/e7-007-decision.csv) · [Ledger](reports/e7-007-manifest.json)
+
+Reproduce the fixed Python comparison into a fresh directory.
+
+```sh
+python3 e7_protection.py runs/protection-reproduction
+for name in cues selection groups intervals losses decision; do
+  cmp reports/e7-007-$name.csv runs/protection-reproduction/$name.csv || exit 1
+done
+cmp reports/e7-007-manifest.json runs/protection-reproduction/manifest.json
+```
+
+Divide the coordinates in the cue table by two for unit vectors. Selected ticks are one-based with zero for no previous cue. The checkpoint and interval columns follow E7-006. The losses table counts earlier answers still continuously correct before each write and first losses on that write. Better and worse compare the protected count with the full count on the same outcome map at load 16. The manifest hashes local checkpoint masks in depth-first order.

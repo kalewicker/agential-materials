@@ -1,0 +1,16 @@
+{
+  "histories": 524288,
+  "units_per_history": 7244,
+  "work": 3797942272,
+  "advance": false,
+  "hashes": {
+    "1-listed-full.bin": "4113d9f159fd3a98e5059c86f53bfe8e6dfc63566011cdbdfc5a12d6186bdafa",
+    "1-listed-protected.bin": "48d47979b1035eac8b448ce094547a8ebc238f9b8c29a38d23fc91cbed4e9791",
+    "1-reverse-full.bin": "85477724552a0359a96221f6669fb31be7186325ac4007066805375f262cd573",
+    "1-reverse-protected.bin": "36556a642a2437a40c6ec7e955bdb94c9d5bc81edcba6de641c600d353d8c5e1",
+    "2-listed-full.bin": "a4d36b36a5680c99e8ed9d543994de24907dff8cab13269926b3eae46cad1dc0",
+    "2-listed-protected.bin": "722da4c11fe3561c64eb39273aead186bf2ae4ed8d3e2ebb1965f9d37798f703",
+    "2-reverse-full.bin": "cb2dc28c4af4ac8241d4a0c1de1f729ebe65a8ac694a2838b5bce4bf13c6b61c",
+    "2-reverse-protected.bin": "64edd9592a0fd90bd9d5220f9f4c229483274581791d177e8e2b37c38f836c0c"
+  }
+}
